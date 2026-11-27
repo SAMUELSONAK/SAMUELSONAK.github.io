@@ -1,2047 +1,660 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
-
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Owoseni Samuel — Data Analyst</title>
-  <meta name="description"
-    content="Portfolio of Owoseni Samuel — Data Analyst. Projects in time series, forecasting, risk modeling and data visualization." />
+  <meta name="description" content="Data analyst and statistician portfolio of Owoseni Samuel Okikijesu." />
+  <meta name="theme-color" content="#111512" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
-    /* ── THEME VARIABLES ── */
-    [data-theme="dark"] {
-      --bg: #0f1724;
-      --bg2: #081127;
-      --card: #0b1220;
-      --card-hover: rgba(255,255,255,0.04);
-      --border: rgba(255,255,255,0.06);
-      --border-hover: rgba(255,255,255,0.12);
-      --accent: #06b6d4;
-      --accent2: #7c3aed;
-      --muted: #94a3b8;
-      --text: #e6eef8;
-      --nav-bg: rgba(8, 17, 39, 0.85);
-      --hero-bg: linear-gradient(135deg, #071126 0%, #0d1f3c 50%, #071126 100%);
-      --tag-bg: rgba(6,182,212,0.12);
-      --skill-bg: rgba(255,255,255,0.04);
-      --toggle-bg: #1e293b;
-    }
-    [data-theme="light"] {
-      --bg: #f0f4fa;
-      --bg2: #e4eaf4;
-      --card: #ffffff;
-      --card-hover: #f8faff;
-      --border: rgba(0,0,0,0.08);
-      --border-hover: rgba(6,182,212,0.4);
-      --accent: #0284c7;
-      --accent2: #7c3aed;
-      --muted: #64748b;
-      --text: #0f172a;
-      --nav-bg: rgba(240,244,250,0.92);
-      --hero-bg: linear-gradient(135deg, #dbeafe 0%, #ede9fe 50%, #dbeafe 100%);
-      --tag-bg: rgba(2,132,199,0.1);
-      --skill-bg: rgba(0,0,0,0.04);
-      --toggle-bg: #cbd5e1;
+    :root {
+      --ink: #111512;
+      --paper: #f3f1e8;
+      --paper-2: #e8e5da;
+      --line: rgba(17,21,18,.14);
+      --lime: #b9ef61;
+      --orange: #ff8b5c;
+      --blue: #82b7ff;
+      --muted: #687067;
+      --white: #fff;
     }
 
-    /* ── RESET & BASE ── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+    * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: Inter, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      transition: background 0.3s, color 0.3s;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Manrope, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
     }
 
-    /* ── NAVBAR ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 900;
-      background: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      transition: background 0.3s;
+    .rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 28px 24px 22px;
+      background: var(--ink);
+      color: var(--paper);
+      display: flex;
+      flex-direction: column;
+      z-index: 20;
+    }
+    .rail-mark {
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font: 500 13px DM Mono, monospace;
+      color: var(--lime);
+    }
+    .rail-name {
+      margin-top: 42px;
+      font-size: 21px;
+      line-height: 1.05;
+      letter-spacing: -.8px;
+    }
+    .rail-name strong { display: block; font-size: 38px; margin-top: 3px; }
+    .rail-role {
+      margin-top: 18px;
+      color: #abb3aa;
+      font: 400 12px/1.7 DM Mono, monospace;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .rail-nav {
+      margin-top: auto;
+      display: grid;
+      gap: 3px;
+    }
+    .rail-nav a {
+      text-decoration: none;
+      color: #abb3aa;
+      border-top: 1px solid rgba(255,255,255,.10);
+      padding: 9px 0;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      transition: .2s;
+    }
+    .rail-nav a::after { content: "↗"; color: var(--lime); opacity: 0; }
+    .rail-nav a:hover { color: var(--white); padding-left: 5px; }
+    .rail-nav a:hover::after { opacity: 1; }
+    .rail-status {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--lime);
+      font: 500 10px DM Mono, monospace;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+    .rail-status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 12px rgba(185,239,97,.7);
     }
 
-    .nav-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 24px;
-      height: 60px;
+    main { min-width: 0; }
+    .topbar {
+      height: 72px;
+      border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 0 42px;
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      background: rgba(243,241,232,.92);
+      backdrop-filter: blur(14px);
     }
-
-    .nav-logo {
-      font-weight: 700;
-      font-size: 16px;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: -0.3px;
-    }
-
-    .nav-logo span { color: var(--accent); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--text); }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    /* ── THEME TOGGLE ── */
-    .theme-toggle {
-      background: var(--toggle-bg);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      width: 44px;
-      height: 24px;
-      cursor: pointer;
-      position: relative;
-      transition: background 0.3s;
-      flex-shrink: 0;
-    }
-
-    .theme-toggle::after {
-      content: '';
-      position: absolute;
-      top: 3px; left: 3px;
-      width: 16px; height: 16px;
-      border-radius: 50%;
-      background: var(--accent);
-      transition: transform 0.3s;
-    }
-
-    [data-theme="light"] .theme-toggle::after {
-      transform: translateX(20px);
-    }
-
-    .toggle-icon {
-      position: absolute;
-      font-size: 10px;
-      top: 50%; transform: translateY(-50%);
-      pointer-events: none;
-    }
-    .toggle-icon.moon { left: 5px; }
-    .toggle-icon.sun  { right: 4px; }
-
-    /* hamburger */
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: 4px;
-    }
-    .hamburger span {
-      display: block;
-      width: 22px; height: 2px;
-      background: var(--text);
-      border-radius: 2px;
-      transition: 0.3s;
-    }
-
-    /* mobile nav */
-    .mobile-menu {
-      display: none;
-      flex-direction: column;
-      gap: 0;
-      border-top: 1px solid var(--border);
-      background: var(--nav-bg);
-      backdrop-filter: blur(12px);
-    }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a {
-      padding: 14px 24px;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 500;
-      border-bottom: 1px solid var(--border);
-      transition: color 0.2s, background 0.2s;
-    }
-    .mobile-menu a:hover { color: var(--text); background: var(--card-hover); }
-
-    /* ── HERO ── */
-    #about {
-      background: var(--hero-bg);
-      padding: 100px 24px 64px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    #about::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(6,182,212,0.08), transparent);
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 220px;
-      gap: 48px;
-      align-items: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-category {
-      font-size: 11px;
-      font-weight: 700;
+    .topbar .eyebrow,
+    .section-kicker,
+    .label {
+      font: 500 11px DM Mono, monospace;
       text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--accent);
-      margin-bottom: 16px;
+      letter-spacing: .12em;
     }
+    .topbar-links { display: flex; gap: 20px; }
+    .topbar-links a {
+      font-size: 12px;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .topbar-links a:hover { border-color: var(--ink); }
 
-    .hero-name-label {
-      font-size: 22px;
+    .hero {
+      min-height: calc(100vh - 72px);
+      padding: 58px 42px 34px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    .hero-index {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+    .hero-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 230px;
+      gap: 30px;
+      align-items: center;
+    }
+    .hero h1 {
+      max-width: 900px;
+      margin: 0;
+      font-size: clamp(58px, 7.2vw, 112px);
+      line-height: .88;
+      letter-spacing: -.075em;
       font-weight: 800;
-      color: var(--text);
+    }
+    .hero h1 .outline {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--ink);
+    }
+    .hero h1 .accent { color: var(--orange); }
+    .portrait-wrap {
+      align-self: end;
       margin-bottom: 10px;
-      letter-spacing: -0.3px;
     }
-
-    .hero-name {
-      font-size: clamp(36px, 6vw, 62px);
-      font-weight: 800;
-      letter-spacing: -1.5px;
-      line-height: 1.08;
-      margin-bottom: 16px;
-      color: var(--text);
-    }
-
-    .hero-name span { color: var(--accent); }
-
-    .hero-subline {
-      font-size: 17px;
-      font-style: italic;
-      color: var(--muted);
-      line-height: 1.6;
-      margin-bottom: 16px;
-    }
-
-    .hero-bio {
-      font-size: 15px;
-      color: var(--muted);
-      line-height: 1.75;
-      max-width: 580px;
-      margin-bottom: 24px;
-    }
-
-    .open-to-box {
-      border: 1px solid var(--border-hover);
-      border-radius: 10px;
-      padding: 20px 24px;
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.8;
-      max-width: 620px;
-      margin-bottom: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .open-to-row { line-height: 1.7; }
-
-    .open-to-box span { color: var(--text); font-weight: 700; }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .hero-photo {
-      width: 220px;
-      height: 260px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 2px solid var(--border-hover);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-      flex-shrink: 0;
-    }
-
-    .hero-photo img {
-      width: 100%;
-      height: 100%;
+    .portrait-wrap img {
+      width: 230px;
+      height: 290px;
       object-fit: cover;
       object-position: 50% 10%;
-      display: block;
+      border-radius: 115px 115px 12px 12px;
+      filter: saturate(.82) contrast(1.05);
     }
-
-    @media(max-width: 700px) {
-      .hero-inner {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-      .hero-photo {
-        width: 140px;
-        height: 170px;
-        order: -1;
-      }
-      .hero-name { font-size: 36px; }
-    }
-
-    /* ── STATS STRIP ── */
-    .stats-strip {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: var(--card);
-    }
-
-    .stat-item {
-      flex: 1;
-      min-width: 160px;
-      padding: 28px 20px;
-      text-align: center;
-      border-right: 1px solid var(--border);
-    }
-
-    .stat-item:last-child { border-right: none; }
-
-    .stat-number {
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: -0.5px;
-      line-height: 1;
-    }
-
-    .stat-label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 6px;
-      line-height: 1.4;
-    }
-
-    @media(max-width: 600px) {
-      .stat-item {
-        min-width: 45%;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-      }
-      .stat-item:last-child { border-bottom: none; }
-    }
-
-    /* ── EXPERIENCE & EDUCATION ── */
-    .timeline { display: flex; flex-direction: column; gap: 24px; }
-
-    .timeline-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px 24px;
-      transition: border-color 0.2s;
-    }
-    .timeline-item:hover { border-color: var(--border-hover); }
-
-    .timeline-header {
+    .portrait-cap {
+      margin-top: 10px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .timeline-role {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .timeline-date {
-      font-size: 12px;
       color: var(--muted);
-      white-space: nowrap;
-      background: var(--skill-bg);
-      padding: 3px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-    }
-
-    .timeline-org {
-      font-size: 13px;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .timeline-bullets {
-      list-style: none;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .timeline-bullets li {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.6;
-      padding-left: 16px;
-      position: relative;
-    }
-
-    .timeline-bullets li::before {
-      content: '▸';
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-size: 11px;
-      top: 2px;
-    }
-
-    .timeline-bullets li strong { color: var(--text); }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #021026;
-      padding: 10px 22px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      transition: opacity 0.2s, transform 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--text);
-      padding: 10px 22px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 14px;
-      border: 1px solid var(--border-hover);
-      transition: background 0.2s, transform 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-ghost:hover { background: var(--card-hover); transform: translateY(-1px); }
-
-    /* ── SECTIONS ── */
-    section.section {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 72px 24px;
-    }
-
-    .section-label {
-      font-size: 12px;
-      font-weight: 700;
+      font: 400 10px DM Mono, monospace;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--accent);
-      margin-bottom: 8px;
     }
-
-    .section-title {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-      margin-bottom: 40px;
+    .hero-bottom {
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 24px;
+      align-items: end;
     }
+    .hero-copy { max-width: 560px; font-size: 16px; }
+    .hero-meta {
+      font: 400 11px/1.8 DM Mono, monospace;
+      color: var(--muted);
+    }
+    .cta {
+      height: 46px;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--ink);
+      color: var(--paper);
+      text-decoration: none;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .cta i { color: var(--lime); }
 
-    /* ── PROJECT FILTERS ── */
-    .filter-bar {
+    .ticker {
+      overflow: hidden;
+      background: var(--lime);
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+    }
+    .ticker-track {
+      width: max-content;
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      gap: 32px;
+      padding: 10px 0;
+      font: 500 11px DM Mono, monospace;
+      text-transform: uppercase;
+      animation: ticker 24s linear infinite;
+    }
+    .ticker-track span::after { content: "✦"; margin-left: 32px; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    .section {
+      padding: 74px 42px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+    .section-head h2 {
+      margin: 6px 0 0;
+      font-size: clamp(38px, 5vw, 72px);
+      line-height: .95;
+      letter-spacing: -.055em;
+    }
+    .section-count { color: var(--muted); font: 400 12px DM Mono, monospace; }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .work-card {
+      grid-column: span 6;
+      min-height: 390px;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-rows: 215px 1fr;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .work-card:nth-child(5n+1),
+    .work-card:nth-child(5n+5) { grid-column: span 7; }
+    .work-card:nth-child(5n+2),
+    .work-card:nth-child(5n+4) { grid-column: span 5; }
+    .work-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(17,21,18,.08); }
+    .work-card.featured { background: var(--ink); color: var(--paper); }
+    .work-card.featured .work-desc { color: #bbc3ba; }
+    .work-image {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      background: #ddd;
+      border-bottom: 1px solid var(--line);
+      transition: transform .4s;
+    }
+    .work-card:hover .work-image { transform: scale(1.015); }
+    .work-placeholder {
+      height: 215px;
+      display: grid;
+      place-items: center;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, transparent 49.5%, var(--line) 49.5%, var(--line) 50.5%, transparent 50.5%),
+        repeating-linear-gradient(45deg, rgba(17,21,18,.03) 0 10px, transparent 10px 20px);
+      color: var(--muted);
+      font: 500 48px DM Mono, monospace;
+    }
+    .work-body { padding: 18px 18px 16px; display: grid; grid-template-columns: 42px 1fr; gap: 12px; }
+    .work-no {
+      width: 34px;
+      height: 34px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font: 500 10px DM Mono, monospace;
+    }
+    .work-title { margin: 0 0 7px; font-size: 18px; line-height: 1.18; letter-spacing: -.02em; }
+    .work-desc { margin: 0 0 12px; color: var(--muted); font-size: 12.5px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font: 500 9px DM Mono, monospace;
+      text-transform: uppercase;
+      opacity: .72;
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 14px;
+    }
+    .experience {
+      padding: 28px;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .experience-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
       margin-bottom: 32px;
     }
-
-    .filter-btn {
-      background: var(--skill-bg);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 16px;
-      border-radius: 999px;
+    .experience h3 { margin: 4px 0 0; font-size: 28px; line-height: 1.1; }
+    .experience-date { color: var(--lime); font: 400 10px DM Mono, monospace; white-space: nowrap; }
+    .bullets { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+    .bullets li {
+      padding-left: 16px;
+      position: relative;
+      color: #bdc5bb;
       font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
     }
+    .bullets li::before { content: "—"; position: absolute; left: 0; color: var(--lime); }
+    .bullets strong { color: var(--white); }
+    .side-stack { display: grid; gap: 14px; }
+    .side-panel { border: 1px solid var(--line); padding: 24px; }
+    .side-panel.education { background: var(--lime); }
+    .side-panel h3 { margin: 8px 0 12px; font-size: 21px; line-height: 1.15; }
+    .side-panel p { margin: 0; font-size: 13px; }
 
-    .filter-btn:hover,
-    .filter-btn.active {
-      background: var(--tag-bg);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* ── PROJECT GRID ── */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .project-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.2);
-      border-color: var(--border-hover);
-    }
-
-    .project-card.hidden { display: none; }
-
-    .project-thumb {
-      width: 100%;
-      height: 170px;
-      object-fit: cover;
-      display: block;
-      background: var(--skill-bg);
-    }
-
-    .project-thumb-placeholder {
-      width: 100%;
-      height: 170px;
-      background: linear-gradient(135deg, var(--skill-bg), var(--card));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      color: var(--muted);
-    }
-
-    .project-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .project-title {
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      color: var(--text);
-    }
-
-    .project-desc {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.6;
-      margin-bottom: 14px;
-      flex: 1;
-    }
-
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    .tag {
-      background: var(--tag-bg);
-      color: var(--accent);
-      padding: 3px 10px;
-      border-radius: 4px;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .btn-outline {
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      background: transparent;
-      padding: 8px 16px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-block;
-      transition: all 0.2s;
-      font-size: 13px;
-      text-align: center;
-    }
-    .btn-outline:hover {
-      background: var(--accent);
-      color: #021026;
-    }
-
-    /* ── SKILLS ── */
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+    .skill-group {
+      min-height: 190px;
+      padding: 18px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .skill-group h3 { margin: 0 0 28px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .skill-list span {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 6px 9px;
+      font: 400 10px DM Mono, monospace;
     }
 
-    .skill-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      transition: border-color 0.2s;
-    }
-    .skill-card:hover { border-color: var(--border-hover); }
-
-    .skill-card h4 {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .skill-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .skill-pill {
-      background: var(--skill-bg);
-      color: var(--text);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      border: 1px solid var(--border);
-    }
-
-    /* ── CONTACT ── */
-    #contact.section {
-      text-align: center;
-    }
-
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 28px;
-    }
-
-    .contact-link {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
-      padding: 12px 24px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 500;
-      transition: all 0.2s;
-    }
-    .contact-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px);
-    }
-    .contact-icon { font-size: 16px; width: 18px; text-align: center; }
-
-    /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 24px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    footer a { color: var(--accent); text-decoration: none; }
-
-    /* ── MODALS ── */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.8);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s;
-      backdrop-filter: blur(6px);
-      padding: 20px;
-    }
-    .modal-overlay.active {
-      opacity: 1;
-      pointer-events: all;
-    }
-    .modal-content {
-      background: var(--bg);
-      width: 100%;
-      max-width: 820px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 16px;
-      border: 1px solid var(--border-hover);
-      padding: 36px;
-      position: relative;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
-      transform: translateY(24px);
-      transition: transform 0.3s;
-    }
-    .modal-overlay.active .modal-content { transform: translateY(0); }
-
-    .close-modal {
-      position: absolute;
-      top: 20px; right: 20px;
-      font-size: 22px;
-      color: var(--muted);
-      cursor: pointer;
-      background: var(--skill-bg);
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      width: 36px; height: 36px;
-      display: flex; align-items: center; justify-content: center;
-      transition: color 0.2s, background 0.2s;
-      line-height: 1;
-    }
-    .close-modal:hover { color: var(--text); background: var(--card-hover); }
-
-    .modal-header {
-      margin-bottom: 24px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      padding-right: 40px;
-    }
-    .modal-header h2 { font-size: 22px; font-weight: 800; }
-    .modal-header p { color: var(--muted); margin-top: 6px; font-size: 14px; }
-
-    .modal-grid {
+    .contact-section {
+      min-height: 500px;
+      background: var(--orange);
+      color: var(--ink);
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
+      grid-template-columns: 1fr 220px;
+      align-content: space-between;
     }
-    @media(min-width: 640px) {
-      .modal-grid { grid-template-columns: 2fr 1fr; }
+    .contact-section h2 {
+      margin: 18px 0 28px;
+      max-width: 780px;
+      font-size: clamp(48px, 7vw, 92px);
+      line-height: .93;
+      letter-spacing: -.065em;
     }
-
-    .modal-main h3 {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 24px 0 8px;
-      color: var(--text);
+    .contact-links { display: grid; align-content: end; gap: 5px; }
+    .contact-links a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      border-top: 1px solid rgba(17,21,18,.28);
+      padding: 9px 0;
+      font-size: 12px;
     }
-    .modal-main h3:first-child { margin-top: 0; }
-    .modal-main p, .modal-main li { color: var(--muted); font-size: 14px; line-height: 1.7; }
-    .modal-main ul { padding-left: 18px; }
-    .modal-main ul li { margin-bottom: 4px; }
-
-    .modal-img {
-      width: 100%;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      margin-bottom: 20px;
-      display: block;
-    }
-
-    .modal-side .detail-block { margin-bottom: 24px; }
-    .modal-side .detail-block h4 {
-      font-size: 11px;
-      font-weight: 700;
+    .contact-links a::after { content: "↗"; }
+    footer {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      border-top: 1px solid rgba(17,21,18,.28);
+      padding-top: 18px;
+      font: 400 10px DM Mono, monospace;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    .modal-side .detail-block p {
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 6px;
     }
 
-    .viz-block { margin-top: 20px; }
-    .viz-block strong { font-size: 13px; color: var(--text); display: block; margin-bottom: 6px; }
-    .viz-block img { width: 100%; border-radius: 6px; opacity: 0.92; margin-bottom: 6px; }
-    .viz-block p { font-size: 12px; color: var(--muted); }
-
-    /* ── DIVIDER ── */
-    .divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 0;
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 220px minmax(0,1fr); }
+      .rail { padding-left: 18px; padding-right: 18px; }
+      .hero-main { grid-template-columns: 1fr 180px; }
+      .portrait-wrap img { width: 180px; height: 230px; }
+      .hero h1 { font-size: clamp(50px, 7.5vw, 82px); }
+      .hero-bottom { grid-template-columns: 1fr auto; }
+      .hero-meta { display: none; }
+      .bento { grid-template-columns: 1fr; }
+      .side-stack { grid-template-columns: 1fr 1fr; }
+      .skills-grid { grid-template-columns: repeat(2,1fr); }
     }
 
-    /* ── RESPONSIVE ── */
-    @media(max-width: 680px) {
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
-
-      .hero-name { font-size: 28px; }
-      .section-title { font-size: 22px; }
-
-      .modal-overlay { padding: 0; align-items: flex-end; }
-      .modal-content {
-        max-height: 88vh;
-        border-radius: 16px 16px 0 0;
-        padding: 24px 20px;
-        transform: translateY(100%);
+    @media (max-width: 720px) {
+      .shell { display: block; }
+      .rail {
+        position: relative;
+        height: auto;
+        min-height: 180px;
+        padding: 18px;
       }
-      .modal-overlay.active .modal-content { transform: translateY(0); }
+      .rail-mark { position: absolute; right: 18px; top: 18px; }
+      .rail-name { margin-top: 22px; }
+      .rail-name strong { font-size: 30px; }
+      .rail-role { margin-top: 8px; }
+      .rail-nav { display: none; }
+      .rail-status { margin-top: 12px; }
+      .topbar { height: 58px; padding: 0 18px; }
+      .topbar-links { display: none; }
+      .hero { min-height: 620px; padding: 32px 18px 20px; }
+      .hero-main { grid-template-columns: 1fr; align-items: start; }
+      .hero h1 { font-size: clamp(48px, 14vw, 72px); }
+      .portrait-wrap { display: none; }
+      .hero-bottom { grid-template-columns: 1fr; }
+      .cta { width: 100%; justify-content: space-between; }
+      .section { padding: 54px 18px; }
+      .section-head { align-items: start; }
+      .work-grid { display: grid; }
+      .work-card,
+      .work-card:nth-child(5n+1),
+      .work-card:nth-child(5n+2),
+      .work-card:nth-child(5n+4),
+      .work-card:nth-child(5n+5) { grid-column: 1 / -1; min-height: 370px; }
+      .work-card { grid-template-rows: 195px 1fr; }
+      .work-image, .work-placeholder { height: 195px; }
+      .side-stack { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .skill-group { min-height: 150px; }
+      .contact-section { grid-template-columns: 1fr; min-height: 580px; }
+      .contact-links { margin-top: 28px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ticker-track { animation: none; }
+      .work-card, .work-card:hover { transition: none; }
     }
   </style>
 </head>
-
 <body>
+  <div class="shell">
+    <aside class="rail">
+      <div class="rail-mark">OS</div>
+      <div class="rail-name">Owoseni<strong>Samuel.</strong></div>
+      <div class="rail-role">Data Analyst<br>Statistician · BI</div>
+      <nav class="rail-nav" aria-label="Portfolio sections">
+        <a href="#work">Selected work</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Capabilities</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="rail-status">Available immediately</div>
+    </aside>
 
-  <!-- ── NAVBAR ── -->
-  <nav>
-    <div class="nav-inner">
-      <a class="nav-logo" href="#about">Samuel<span>.</span></a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <div class="nav-right">
-        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
-          <span class="toggle-icon moon">🌙</span>
-          <span class="toggle-icon sun">☀️</span>
-        </button>
-        <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="#about" onclick="closeMenu()">About</a>
-      <a href="#projects" onclick="closeMenu()">Projects</a>
-      <a href="#experience" onclick="closeMenu()">Experience</a>
-      <a href="#education" onclick="closeMenu()">Education</a>
-      <a href="#skills" onclick="closeMenu()">Skills</a>
-      <a href="#contact" onclick="closeMenu()">Contact</a>
-    </div>
-  </nav>
-
-  <!-- ── HERO ── -->
-  <section id="about">
-    <div class="hero-inner">
-      <div class="hero-text">
-        <p class="hero-category">Data Analysis &nbsp;·&nbsp; Statistics &nbsp;·&nbsp; Business Intelligence &nbsp;·&nbsp; Forecasting</p>
-        <p class="hero-name-label">Owoseni Samuel Okikijesu</p>
-        <h1 class="hero-name">SQL, R, Power BI,<br>Looker, and GARCH.<br><span>One analyst who<br>handles all of it.</span></h1>
-        <p class="hero-subline">Catching a ₦2M profit overstatement hidden in 31 blank cells. Analyzing ₦1.05 Quadrillion in Nigerian digital payments.</p>
-        <p class="hero-bio">Data Analyst and Statistician with hands-on experience turning messy financial and operational data into decisions that hold up, from microfinance KPI dashboards to asymmetric volatility modeling of the Nigerian Naira.</p>
-        <div class="open-to-box">
-          <div class="open-to-row"><span>Open to:</span> Data Analysis &nbsp;·&nbsp; Data Science &nbsp;·&nbsp; Statistical Consulting &nbsp;·&nbsp; Research & Statistics &nbsp;·&nbsp; Business Intelligence &nbsp;·&nbsp; Forecasting & Modeling</div>
-          <div class="open-to-row"><span>Based in:</span> Ibadan &nbsp;·&nbsp; Akure &nbsp;·&nbsp; Lagos &nbsp;·&nbsp; Remote &nbsp;·&nbsp; Hybrid &nbsp;·&nbsp; Full-time &nbsp;·&nbsp; Internships</div>
-          <div class="open-to-row"><span>Status:</span> Available immediately</div>
+    <main>
+      <header class="topbar">
+        <span class="eyebrow">Portfolio / 2026</span>
+        <div class="topbar-links">
+          <a href="mailto:samuelokikijesu3@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/owoseni-samuel-0185b8266" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/SAMUELSONAK" target="_blank" rel="noopener">GitHub</a>
         </div>
-        <div class="hero-actions">
-          <a class="btn-primary" href="Resume.pdf" download><i class="fa-solid fa-download"></i> Download Resume</a>
-          <a class="btn-ghost" href="#projects">View Projects</a>
-          <a class="btn-ghost" href="mailto:samuelokikijesu3@gmail.com">Get in Touch</a>
+      </header>
+
+      <section class="hero" id="about">
+        <div class="hero-index">
+          <span class="label">Analysis · Modeling · Decisions</span>
+          <span class="label">NG / Remote</span>
+        </div>
+        <div class="hero-main">
+          <h1>Making data<span class="outline">tell the truth.</span><span class="accent">Then act.</span></h1>
+          <figure class="portrait-wrap">
+            <img src="asset/avatar.jpg" alt="Owoseni Samuel" />
+            <figcaption class="portrait-cap"><span>Owoseni S.</span><span>Analyst</span></figcaption>
+          </figure>
+        </div>
+        <div class="hero-bottom">
+          <p class="hero-copy">I turn messy financial, operational and research data into decisions that hold up—from ₦1.05 quadrillion in digital payments to asymmetric volatility risk.</p>
+          <div class="hero-meta">Open to<br>Data analysis · BI · Research<br>Statistics · Forecasting</div>
+          <a class="cta" href="Resume.pdf" download>Download résumé <i class="fa-solid fa-arrow-down"></i></a>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>SQL</span><span>Python</span><span>R</span><span>Power BI</span><span>Tableau</span><span>Excel</span><span>GARCH</span><span>Statistics</span>
+          <span>SQL</span><span>Python</span><span>R</span><span>Power BI</span><span>Tableau</span><span>Excel</span><span>GARCH</span><span>Statistics</span>
         </div>
       </div>
-      <div class="hero-photo">
-        <img src="asset/avatar.jpg" alt="Owoseni Samuel" loading="eager" />
-      </div>
-    </div>
-  </section>
 
-  <!-- ── STATS STRIP ── -->
-  <div class="stats-strip">
-    <div class="stat-item">
-      <div class="stat-number">12</div>
-      <div class="stat-label">Projects completed</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">₦1.05Q</div>
-      <div class="stat-label">In payments analyzed</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">2,500+</div>
-      <div class="stat-label">Data anomalies eliminated</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">99.9%</div>
-      <div class="stat-label">Data integrity achieved</div>
-    </div>
-  </div>
-
-  <hr class="divider" />
-
-  <!-- ── PROJECTS ── -->
-  <section class="section" id="projects">
-    <p class="section-label">Work</p>
-    <h2 class="section-title">Selected Projects</h2>
-
-    <!-- Filter bar -->
-    <div class="filter-bar">
-      <button class="filter-btn active" data-filter="all" onclick="filterProjects(this)">All</button>
-      <button class="filter-btn" data-filter="excel" onclick="filterProjects(this)">Excel</button>
-      <button class="filter-btn" data-filter="python" onclick="filterProjects(this)">Python</button>
-      <button class="filter-btn" data-filter="r" onclick="filterProjects(this)">R</button>
-      <button class="filter-btn" data-filter="sql" onclick="filterProjects(this)">SQL</button>
-      <button class="filter-btn" data-filter="time-series" onclick="filterProjects(this)">Time Series</button>
-      <button class="filter-btn" data-filter="risk" onclick="filterProjects(this)">Risk Modeling</button>
-      <button class="filter-btn" data-filter="powerbi" onclick="filterProjects(this)">Power BI</button>
-      <button class="filter-btn" data-filter="climate" onclick="filterProjects(this)">Climate</button>
-      <button class="filter-btn" data-filter="genetics" onclick="filterProjects(this)">Genetics</button>
-      <button class="filter-btn" data-filter="factorial" onclick="filterProjects(this)">Factorial Design</button>
-    </div>
-
-    <div class="projects-grid">
-
-      <!-- Project 1 -->
-      <div class="project-card" data-categories="excel">
-        <img class="project-thumb" src="asset/project1_dashboard.png" alt="Billing Dashboard" loading="lazy" />
-        <div class="project-body">
-          <h3 class="project-title">Billing Data Management</h3>
-          <p class="project-desc">Analyzed customer billing call data to uncover usage patterns and improve data organization for reporting using Microsoft Excel.</p>
-          <div class="project-tags">
-            <span class="tag">Excel</span>
-            <span class="tag">Data Cleaning</span>
+      <section class="section" id="work">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">01 / Case work</div>
+            <h2>Selected work</h2>
           </div>
-          <button class="btn-outline" onclick="openModal('modal-billing')">View Case Study →</button>
+          <span class="section-count">12 projects</span>
         </div>
-      </div>
 
-      <!-- Project 2 -->
-      <div class="project-card" data-categories="python r time-series">
-        <img class="project-thumb" src="asset/project2_volatility.png" alt="GARCH Volatility" loading="lazy" />
-        <div class="project-body">
-          <h3 class="project-title">Exchange Rate Volatility (GARCH)</h3>
-          <p class="project-desc">Modeled time-varying volatility in Nigeria's exchange rate using GARCH models to capture volatility clustering and dynamic risk patterns.</p>
-          <div class="project-tags">
-            <span class="tag">Python</span>
-            <span class="tag">R</span>
-            <span class="tag">Time Series</span>
-          </div>
-          <button class="btn-outline" onclick="openModal('modal-garch')">View Case Study →</button>
+        <div class="work-grid">
+          <article class="work-card featured">
+            <img class="work-image" src="asset/p12_payments_overview.png" alt="Nigeria Digital Payments dashboard" loading="lazy" />
+            <div class="work-body"><span class="work-no">12</span><div><h3 class="work-title">Nigeria Digital Payments Q1 2026</h3><p class="work-desc">A multi-page Power BI application covering ₦1.05 quadrillion in transaction value, channel dominance and YoY growth.</p><div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">SQL</span></div></div></div>
+          </article>
+
+          <article class="work-card">
+            <img class="work-image" src="asset/p5_dashboard.png" alt="Audit dashboard" loading="lazy" />
+            <div class="work-body"><span class="work-no">05</span><div><h3 class="work-title">Audit the Dashboard</h3><p class="work-desc">Audited 432 retail records, testing 8 management claims against the data. Seven claims were wrong.</p><div class="tags"><span class="tag">Excel</span><span class="tag">SQL</span><span class="tag">Audit</span></div></div></div>
+          </article>
+
+          <article class="work-card">
+            <img class="work-image" src="asset/p6_volatility.jpg" alt="Naira exchange rate volatility" loading="lazy" />
+            <div class="work-body"><span class="work-no">06</span><div><h3 class="work-title">Asymmetric GARCH Estimators</h3><p class="work-desc">Measured Nigerian Naira volatility against USD, GBP, EUR and CNY; TGARCH was the best-fitting model across all pairs.</p><div class="tags"><span class="tag">R</span><span class="tag">Time series</span><span class="tag">Risk</span></div></div></div>
+          </article>
+
+          <article class="work-card">
+            <img class="work-image" src="asset/project2_volatility.png" alt="GARCH volatility plot" loading="lazy" />
+            <div class="work-body"><span class="work-no">02</span><div><h3 class="work-title">Exchange Rate Volatility</h3><p class="work-desc">Modeled time-varying exchange-rate volatility using GARCH-family methods to capture clustering and dynamic risk.</p><div class="tags"><span class="tag">Python</span><span class="tag">R</span><span class="tag">GARCH</span></div></div></div>
+          </article>
+
+          <article class="work-card">
+            <img class="work-image" src="asset/project4_risk.png" alt="Loan default risk analysis" loading="lazy" />
+            <div class="work-body"><span class="work-no">04</span><div><h3 class="work-title">Loan Default Risk</h3><p class="work-desc">Applied logistic regression to borrower and loan characteristics for credit-risk probability modeling.</p><div class="tags"><span class="tag">Python</span><span class="tag">Risk</span><span class="tag">Regression</span></div></div></div>
+          </article>
+
+          <article class="work-card">
+            <img class="work-image" src="asset/project3_inflation.png" alt="Inflation forecasting" loading="lazy" />
+            <div class="work-body"><span class="work-no">03</span><div><h3 class="work-title">Inflation Trend Forecasting</h3><p class="work-desc">Identified seasonal patterns in historical inflation data and produced short-term ARIMA projections.</p><div class="tags"><span class="tag">R</span><span class="tag">ARIMA</span><span class="tag">Forecasting</span></div></div></div>
+          </article>
+
+          <article class="work-card">
+            <img class="work-image" src="asset/p7_climate.jpg" alt="Climate extremes analysis" loading="lazy" />
+            <div class="work-body"><span class="work-no">07</span><div><h3 class="work-title">Climate Extremes Across Nigeria</h3><p class="work-desc">Applied EOF/PCA to nine ETCCDI climate indices to map spatial patterns across Nigeria.</p><div class="tags"><span class="tag">R</span><span class="tag">EOF/PCA</span><span class="tag">Climate</span></div></div></div>
+          </article>
+
+          <article class="work-card">
+            <img class="work-image" src="asset/p8_genetics.png" alt="Genetic and agronomic analysis" loading="lazy" />
+            <div class="work-body"><span class="work-no">08</span><div><h3 class="work-title">Okra & Maize Variety Analysis</h3><p class="work-desc">Compared agronomic and genetic data across variety trials and fertilizer treatments with path analysis.</p><div class="tags"><span class="tag">R</span><span class="tag">Genetics</span><span class="tag">Agriculture</span></div></div></div>
+          </article>
+
+          <article class="work-card">
+            <img class="work-image" src="asset/project1_dashboard.png" alt="Billing data dashboard" loading="lazy" />
+            <div class="work-body"><span class="work-no">01</span><div><h3 class="work-title">Billing Data Management</h3><p class="work-desc">Cleaned and organized customer billing records to uncover usage patterns and improve reporting accuracy.</p><div class="tags"><span class="tag">Excel</span><span class="tag">Data cleaning</span></div></div></div>
+          </article>
+
+          <article class="work-card">
+            <img class="work-image" src="asset/p9_sugar.png" alt="Sugar dissolution factorial experiment" loading="lazy" />
+            <div class="work-body"><span class="work-no">09</span><div><h3 class="work-title">Sugar Dissolution Factorial Study</h3><p class="work-desc">A 3² factorial experiment testing water temperature and stirring speed using full-factorial ANOVA.</p><div class="tags"><span class="tag">R</span><span class="tag">ANOVA</span><span class="tag">Experiment</span></div></div></div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-placeholder" aria-hidden="true">10</div>
+            <div class="work-body"><span class="work-no">10</span><div><h3 class="work-title">Artisanal Bread Optimization</h3><p class="work-desc">Used a 3² factorial design to optimize bread production parameters. The report was generated with Python and ReportLab.</p><div class="tags"><span class="tag">Python</span><span class="tag">ReportLab</span><span class="tag">Factorial</span></div></div></div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-placeholder" aria-hidden="true">11</div>
+            <div class="work-body"><span class="work-no">11</span><div><h3 class="work-title">Markov Chains & Queueing Theory</h3><p class="work-desc">Computational coursework in stochastic processes, including simulations and theoretical derivations.</p><div class="tags"><span class="tag">R</span><span class="tag">Simulation</span><span class="tag">Stochastic</span></div></div></div>
+          </article>
         </div>
-      </div>
+      </section>
 
-      <!-- Project 3 -->
-      <div class="project-card" data-categories="r time-series excel">
-        <img class="project-thumb" src="asset/project3_inflation.png" alt="Inflation Forecast" loading="lazy" />
-        <div class="project-body">
-          <h3 class="project-title">Inflation Trend Forecasting</h3>
-          <p class="project-desc">Examined historical inflation data to identify trends and seasonal patterns, applying ARIMA-based forecasting to generate short-term projections.</p>
-          <div class="project-tags">
-            <span class="tag">Forecasting</span>
-            <span class="tag">ARIMA</span>
-            <span class="tag">R</span>
-          </div>
-          <button class="btn-outline" onclick="openModal('modal-inflation')">View Case Study →</button>
+      <section class="section" id="experience">
+        <div class="section-head">
+          <div><div class="section-kicker">02 / Field notes</div><h2>Experience</h2></div>
         </div>
-      </div>
-
-      <!-- Project 4 -->
-      <div class="project-card" data-categories="python r excel risk">
-        <img class="project-thumb" src="asset/project4_risk.png" alt="Loan Risk" loading="lazy" />
-        <div class="project-body">
-          <h3 class="project-title">Loan Default Risk Analysis</h3>
-          <p class="project-desc">Applied logistic regression to model the probability of loan default based on borrower and loan characteristics for credit risk management.</p>
-          <div class="project-tags">
-            <span class="tag">Machine Learning</span>
-            <span class="tag">Risk Modeling</span>
-            <span class="tag">Python</span>
-          </div>
-          <button class="btn-outline" onclick="openModal('modal-loan')">View Case Study →</button>
-        </div>
-      </div>
-
-      <!-- Project 5 -->
-      <div class="project-card" data-categories="excel sql risk">
-        <img class="project-thumb" src="asset/p5_dashboard.png" alt="Audit Dashboard" loading="lazy" />
-        <div class="project-body">
-          <h3 class="project-title">Audit the Dashboard — DSN AI Bootcamp 2026</h3>
-          <p class="project-desc">Audited a 432-row retail transaction dataset, cleaned it, tested 8 management claims against the data, and rebuilt the dashboard. Found 7 of 8 claims were wrong.</p>
-          <div class="project-tags">
-            <span class="tag">Excel</span>
-            <span class="tag">Power BI</span>
-            <span class="tag">SQL</span>
-          </div>
-          <button class="btn-outline" onclick="openModal('modal-audit')">View Case Study →</button>
-        </div>
-      </div>
-
-      <!-- Project 6 -->
-      <div class="project-card" data-categories="r time-series risk">
-        <img class="project-thumb" src="asset/p6_volatility.jpg" alt="Asymmetric GARCH Thesis" loading="lazy" />
-        <div class="project-body">
-          <h3 class="project-title">Efficiency of Asymmetric GARCH Estimators for Nigerian Naira Exchange Rates</h3>
-          <p class="project-desc">Modeled Naira volatility against USD, GBP, EUR, and CNY using asymmetric GARCH specifications. TGARCH was the best-fitting model across all four currency pairs.</p>
-          <div class="project-tags">
-            <span class="tag">R</span>
-            <span class="tag">rugarch</span>
-            <span class="tag">Time Series</span>
-            <span class="tag">Quarto</span>
-          </div>
-          <button class="btn-outline" onclick="openModal('modal-thesis-garch')">View Case Study →</button>
-        </div>
-      </div>
-
-      <!-- Project 7 -->
-      <div class="project-card" data-categories="r climate">
-        <img class="project-thumb" src="asset/p7_climate.jpg" alt="Climate Extremes" loading="lazy" />
-        <div class="project-body">
-          <h3 class="project-title">Spatial Analysis of Climate Extremes Across Nigeria</h3>
-          <p class="project-desc">Applied EOF/PCA to nine ETCCDI climate extreme indices to map spatial climate patterns across Nigeria, decomposing leading patterns across temperature and precipitation indices.</p>
-          <div class="project-tags">
-            <span class="tag">R</span>
-            <span class="tag">EOF/PCA</span>
-            <span class="tag">Climate</span>
-          </div>
-          <button class="btn-outline" onclick="openModal('modal-climate')">View Case Study →</button>
-        </div>
-      </div>
-
-      <!-- Project 8 -->
-      <div class="project-card" data-categories="r genetics">
-        <img class="project-thumb" src="asset/p8_genetics.png" alt="Genetics Analysis" loading="lazy" />
-        <div class="project-body">
-          <h3 class="project-title">Comparative Genetic & Agronomic Analysis of Okra and Maize Varieties</h3>
-          <p class="project-desc">Group project analyzing agronomic and genetic data across okra and maize variety trials under different fertilizer treatments, including full genotypic/phenotypic path analysis.</p>
-          <div class="project-tags">
-            <span class="tag">R</span>
-            <span class="tag">agricolae</span>
-            <span class="tag">Genetics</span>
-            <span class="tag">R Markdown</span>
-          </div>
-          <button class="btn-outline" onclick="openModal('modal-genetics')">View Case Study →</button>
-        </div>
-      </div>
-
-      <!-- Project 9 -->
-      <div class="project-card" data-categories="r excel factorial">
-        <img class="project-thumb" src="asset/p9_sugar.png" alt="Sugar Dissolution" loading="lazy" />
-        <div class="project-body">
-          <h3 class="project-title">Effect of Water Temperature & Stirring Speed on Sugar Dissolution</h3>
-          <p class="project-desc">A 3² factorial experiment testing how water temperature and stirring speed interact to affect sugar dissolution time, using a full factorial ANOVA design.</p>
-          <div class="project-tags">
-            <span class="tag">R</span>
-            <span class="tag">Factorial Design</span>
-            <span class="tag">ANOVA</span>
-          </div>
-          <button class="btn-outline" onclick="openModal('modal-sugar')">View Case Study →</button>
-        </div>
-      </div>
-
-      <!-- Project 10 -->
-      <div class="project-card" data-categories="python factorial">
-        <div class="project-thumb-placeholder"><i class="fa-solid fa-bread-slice"></i></div>
-        <div class="project-body">
-          <h3 class="project-title">Artisanal Bread Optimization Study</h3>
-          <p class="project-desc">Applied a 3² factorial design framework to optimize artisanal bread production parameters. Report generated programmatically using Python and ReportLab.</p>
-          <div class="project-tags">
-            <span class="tag">Python</span>
-            <span class="tag">ReportLab</span>
-            <span class="tag">Factorial Design</span>
-          </div>
-          <button class="btn-outline" onclick="openModal('modal-bread')">View Case Study →</button>
-        </div>
-      </div>
-
-      <!-- Project 12 -->
-      <div class="project-card" data-categories="powerbi sql">
-        <img class="project-thumb" src="asset/p12_payments_overview.png" alt="Nigeria Digital Payments Dashboard" loading="lazy" />
-        <div class="project-body">
-          <h3 class="project-title">Nigeria Digital Payments Q1 2026 — Power BI Application</h3>
-          <p class="project-desc">Multi-page interactive analytics app visualizing ₦1.05 Quadrillion in transaction value, channel dominance, and YoY growth across Nigeria's digital payment ecosystem using NIBSS data.</p>
-          <div class="project-tags">
-            <span class="tag">Power BI</span>
-            <span class="tag">DAX</span>
-            <span class="tag">Data Modeling</span>
-          </div>
-          <button class="btn-outline" onclick="openModal('modal-payments')">View Case Study →</button>
-        </div>
-      </div>
-
-      <!-- Project 11 -->
-      <div class="project-card" data-categories="r python">
-        <div class="project-thumb-placeholder"><i class="fa-solid fa-link"></i></div>
-        <div class="project-body">
-          <h3 class="project-title">Stochastic Processes — Markov Chains & Queueing Theory</h3>
-          <p class="project-desc">Computational coursework covering Markov chains, Poisson processes, and queueing theory, including simulations and theoretical derivations.</p>
-          <div class="project-tags">
-            <span class="tag">R</span>
-            <span class="tag">Simulation</span>
-            <span class="tag">Stochastic Processes</span>
-          </div>
-          <button class="btn-outline" onclick="openModal('modal-stochastic')">View Case Study →</button>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── MODALS ── -->
-
-  <!-- Modal 1: Billing -->
-  <div id="modal-billing" class="modal-overlay">
-    <div class="modal-content">
-      <button class="close-modal" onclick="closeModal('modal-billing')">✕</button>
-      <div class="modal-header">
-        <h2>Billing Data Management & Analysis</h2>
-        <p>Ensuring accuracy in financial reporting through rigorous data validation</p>
-      </div>
-      <div class="modal-grid">
-        <div class="modal-main">
-          <img src="asset/project1_dashboard.png" alt="Billing Dashboard" class="modal-img" />
-          <h3>Problem Statement</h3>
-          <p>This project involved managing and organizing billing records to ensure accuracy, consistency, and ease of reporting. The objective was to structure raw billing data in a way that supports proper record-keeping, analysis, and decision-making.</p>
-          <h3>Data Description</h3>
-          <p>The dataset consists of billing records stored in an Excel file, containing transaction details such as billing dates, customer information, charges, and payment-related entries. The data required proper organization and validation to reduce errors and improve usability.</p>
-          <h3>Methodology</h3>
-          <ul>
-            <li>Cleaned and organized billing data to remove inconsistencies and duplicates.</li>
-            <li>Structured the dataset for easy sorting, filtering, and analysis.</li>
-            <li>Applied basic validation checks to ensure data accuracy.</li>
-            <li>Prepared the data for reporting and future analysis.</li>
-          </ul>
-          <h3>Conclusion</h3>
-          <p>This project demonstrates practical experience in data handling, data cleaning, and record management using Excel. It highlights the ability to work with real-world administrative and financial data in a professional setting.</p>
-        </div>
-        <div class="modal-side">
-          <div class="detail-block">
-            <h4>Tools Used</h4>
-            <div class="project-tags">
-              <span class="tag">Excel</span>
-              <span class="tag">Data Cleaning</span>
-              <span class="tag">Data Validation</span>
+        <div class="bento">
+          <article class="experience">
+            <div class="experience-top">
+              <div><span class="label">University of Ibadan Microfinance Bank</span><h3>Statistics Intern</h3></div>
+              <span class="experience-date">Jun—Oct 2025</span>
             </div>
-          </div>
-          <div class="detail-block">
-            <h4>Key Outcomes</h4>
-            <p>✅ Improved data organization and readability.</p>
-            <p>✅ Reduced errors in billing records.</p>
-            <p>✅ Created a structured dataset suitable for reporting.</p>
+            <ul class="bullets">
+              <li>Directed validation workflows using <strong>Python, SQL and dbt</strong>, eliminating <strong>2,500+ anomalies</strong> and achieving <strong>99.9% data integrity</strong> across executive KPI dashboards.</li>
+              <li>Cleaned financial and operations data across a 12-week initiative, <strong>decreasing anomalies by 20%</strong>.</li>
+              <li>Built <strong>Tableau, Looker and Metabase dashboards</strong> for executive reporting and tracked enrollment and financial trends.</li>
+              <li>Implemented dbt quality checks, <strong>reducing downstream discrepancies by 15%</strong>.</li>
+            </ul>
+          </article>
+          <div class="side-stack">
+            <article class="side-panel education">
+              <span class="label">03 / Education</span>
+              <h3>B.Tech Statistics — Second Class</h3>
+              <p>Federal University of Technology, Akure · 2026</p>
+            </article>
+            <article class="side-panel">
+              <span class="label">Thesis</span>
+              <h3>Asymmetric GARCH for Nigerian Exchange Rates</h3>
+              <p>Modeled Naira volatility across USD, GBP, EUR and CNY. TGARCH under Student-t innovations fit all four currency pairs.</p>
+            </article>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="section-head">
+          <div><div class="section-kicker">04 / Toolkit</div><h2>Capabilities</h2></div>
+          <span class="section-count">End-to-end</span>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-group"><h3>Languages</h3><div class="skill-list"><span>Python</span><span>pandas</span><span>R</span><span>SQL</span><span>scikit-learn</span><span>tidyverse</span></div></article>
+          <article class="skill-group"><h3>Modeling</h3><div class="skill-list"><span>Time series</span><span>ARIMA</span><span>GARCH</span><span>Regression</span><span>Risk modeling</span><span>Hypothesis testing</span></div></article>
+          <article class="skill-group"><h3>Visualization</h3><div class="skill-list"><span>Power BI</span><span>Tableau</span><span>Looker</span><span>Metabase</span><span>Excel / VBA</span><span>EViews</span></div></article>
+          <article class="skill-group"><h3>Workflow</h3><div class="skill-list"><span>Git / GitHub</span><span>dbt</span><span>Jupyter</span><span>RStudio</span><span>Data cleaning</span><span>EDA</span></div></article>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="contact">
+        <div>
+          <span class="label">05 / Start a conversation</span>
+          <h2>Have data?<br>Let’s find the signal.</h2>
+        </div>
+        <nav class="contact-links" aria-label="Contact links">
+          <a href="mailto:samuelokikijesu3@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/owoseni-samuel-0185b8266" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/SAMUELSONAK" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://wa.me/2348159617030" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="Resume.pdf" download>Download CV</a>
+        </nav>
+        <footer><span>Owoseni Samuel · 2026</span><span>Ibadan · Akure · Lagos · Remote</span></footer>
+      </section>
+    </main>
   </div>
-
-  <!-- Modal 2: GARCH -->
-  <div id="modal-garch" class="modal-overlay">
-    <div class="modal-content">
-      <button class="close-modal" onclick="closeModal('modal-garch')">✕</button>
-      <div class="modal-header">
-        <h2>Exchange Rate Volatility Modeling</h2>
-        <p>Quantifying market risk using GARCH-family models</p>
-      </div>
-      <div class="modal-grid">
-        <div class="modal-main">
-          <img src="asset/project2_volatility.png" alt="GARCH Volatility" class="modal-img" />
-          <h3>Problem Statement</h3>
-          <p>Traditional time-series models assume constant variance, which is unrealistic for financial data such as exchange rates. This project seeks to model time-varying volatility in Nigeria's exchange rate and determine whether GARCH models adequately capture observed volatility patterns.</p>
-          <h3>Data Description</h3>
-          <p>Time-series exchange rate data obtained from the Central Bank of Nigeria (CBN), recording periodic exchange rate values suitable for volatility and financial risk analysis.</p>
-          <h3>Data Preparation</h3>
-          <ul>
-            <li>Converted exchange rate series into returns.</li>
-            <li>Conducted descriptive statistical analysis.</li>
-            <li>Checked for stationarity using unit root tests.</li>
-            <li>Tested for the presence of ARCH effects.</li>
-          </ul>
-          <h3>Methodology</h3>
-          <ul>
-            <li>Computation of log returns.</li>
-            <li>Stationarity testing (ADF test).</li>
-            <li>Estimation of ARCH and GARCH models.</li>
-            <li>Model diagnostics and residual analysis.</li>
-          </ul>
-          <h3>Analysis & Visualizations</h3>
-          <div class="viz-block">
-            <strong>1. Exchange Rate Return Series</strong>
-            <img src="asset/p2_returns.png" alt="Exchange Rate Returns" />
-            <p>Illustrates fluctuations in exchange rate returns over time, showing periods of high and low volatility.</p>
-          </div>
-          <div class="viz-block">
-            <strong>2. Volatility Clustering (Conditional Variance)</strong>
-            <img src="asset/p2_volatility_plot.png" alt="Volatility Clustering" />
-            <p>Reveals clear volatility clustering, where periods of high volatility are followed by similar periods.</p>
-          </div>
-          <div class="viz-block">
-            <strong>3. GARCH Model Diagnostics</strong>
-            <img src="asset/p2_diagnostics.png" alt="GARCH Diagnostics" />
-            <p>Diagnostic plots confirm the GARCH model adequately captures time-varying volatility.</p>
-          </div>
-          <h3>Conclusion</h3>
-          <p>The results confirm that exchange rate volatility is time-varying and clustered, highlighting the importance of advanced econometric models in financial risk analysis and policy evaluation.</p>
-        </div>
-        <div class="modal-side">
-          <div class="detail-block">
-            <h4>Tools Used</h4>
-            <div class="project-tags">
-              <span class="tag">R</span>
-              <span class="tag">EViews</span>
-              <span class="tag">Time Series</span>
-            </div>
-          </div>
-          <div class="detail-block">
-            <h4>Key Findings</h4>
-            <p>✅ Exchange rate returns exhibit volatility clustering.</p>
-            <p>✅ Significant ARCH effects present in the data.</p>
-            <p>✅ GARCH models effectively capture time-varying volatility.</p>
-            <p>✅ Variance persistence indicates long-memory behavior.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 3: Inflation -->
-  <div id="modal-inflation" class="modal-overlay">
-    <div class="modal-content">
-      <button class="close-modal" onclick="closeModal('modal-inflation')">✕</button>
-      <div class="modal-header">
-        <h2>Inflation Trend & Forecasting</h2>
-        <p>Time-series analysis of Nigeria's CPI data</p>
-      </div>
-      <div class="modal-grid">
-        <div class="modal-main">
-          <img src="asset/project3_inflation.png" alt="Inflation Forecast" class="modal-img" />
-          <h3>Problem Statement</h3>
-          <p>Accurate inflation forecasting is critical for policy formulation and economic stability. This project aims to analyze historical inflation trends and develop a statistical forecasting model to predict future inflation rates.</p>
-          <h3>Data Description</h3>
-          <p>Time-series inflation data obtained from the National Bureau of Statistics (NBS) and the World Bank, recording periodic inflation rates over time.</p>
-          <h3>Data Preparation</h3>
-          <ul>
-            <li>Organized inflation time-series data.</li>
-            <li>Conducted descriptive statistical analysis.</li>
-            <li>Checked for stationarity and trends.</li>
-            <li>Transformed data where necessary.</li>
-          </ul>
-          <h3>Methodology</h3>
-          <ul>
-            <li>Time-series visualization.</li>
-            <li>Trend and seasonality analysis.</li>
-            <li>Stationarity testing.</li>
-            <li>ARIMA-based forecasting.</li>
-          </ul>
-          <h3>Analysis & Visualizations</h3>
-          <div class="viz-block">
-            <strong>1. Inflation Trend Over Time</strong>
-            <img src="asset/p3_trend.png" alt="Inflation Trend" />
-            <p>Shows long-term inflation trends and periods of rising and falling inflation rates.</p>
-          </div>
-          <div class="viz-block">
-            <strong>2. Decomposition of Inflation Series</strong>
-            <img src="asset/p3_decomposition_plot.png" alt="Inflation Decomposition" />
-            <p>Separates the inflation series into trend, seasonal, and irregular components.</p>
-          </div>
-          <div class="viz-block">
-            <strong>3. Inflation Forecast</strong>
-            <img src="asset/p3_forecast_zoom.png" alt="Inflation Forecast Zoom" />
-            <p>Projected inflation rates along with confidence intervals, illustrating expected future behavior.</p>
-          </div>
-          <h3>Conclusion</h3>
-          <p>The results highlight how statistical models can support inflation monitoring and economic policy decisions.</p>
-        </div>
-        <div class="modal-side">
-          <div class="detail-block">
-            <h4>Tools Used</h4>
-            <div class="project-tags">
-              <span class="tag">R</span>
-              <span class="tag">Excel</span>
-              <span class="tag">EViews</span>
-              <span class="tag">ARIMA</span>
-            </div>
-          </div>
-          <div class="detail-block">
-            <h4>Key Findings</h4>
-            <p>✅ Inflation exhibits clear trend movements over time.</p>
-            <p>✅ Seasonal effects present in certain periods.</p>
-            <p>✅ ARIMA models provide reasonable short-term forecasts.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 4: Loan Default -->
-  <div id="modal-loan" class="modal-overlay">
-    <div class="modal-content">
-      <button class="close-modal" onclick="closeModal('modal-loan')">✕</button>
-      <div class="modal-header">
-        <h2>Loan Default Risk Analysis</h2>
-        <p>Predictive modeling for credit risk assessment</p>
-      </div>
-      <div class="modal-grid">
-        <div class="modal-main">
-          <img src="asset/project4_risk.png" alt="Loan Risk" class="modal-img" />
-          <h3>Problem Statement</h3>
-          <p>Financial institutions require reliable models to predict loan default and reduce credit losses. This project seeks to identify key predictors of loan default and estimate default probabilities using a statistical risk modeling approach.</p>
-          <h3>Data Description</h3>
-          <p>Loan-level records containing borrower information, loan characteristics, and repayment outcomes. The response variable indicates whether a loan default occurred.</p>
-          <h3>Data Preparation</h3>
-          <ul>
-            <li>Cleaned and validated loan records.</li>
-            <li>Encoded categorical variables where necessary.</li>
-            <li>Checked for missing and inconsistent values.</li>
-            <li>Prepared response and predictor variables.</li>
-          </ul>
-          <h3>Methodology</h3>
-          <ul>
-            <li>Exploratory data analysis of loan characteristics.</li>
-            <li>Logistic regression modeling.</li>
-            <li>Estimation of default probabilities.</li>
-            <li>Model evaluation using classification metrics.</li>
-          </ul>
-          <h3>Analysis & Visualizations</h3>
-          <div class="viz-block">
-            <strong>1. Default vs Non-Default Distribution</strong>
-            <img src="asset/p4_distribution.png" alt="Loan Status Distribution" />
-            <p>Compares the frequency of defaulted and non-defaulted loans.</p>
-          </div>
-          <div class="viz-block">
-            <strong>2. Probability of Default by Loan Characteristics</strong>
-            <img src="asset/p4_pd_curve.png" alt="PD by DTI Ratio" />
-            <p>Shows how default probability varies across loan attributes, highlighting high-risk segments.</p>
-          </div>
-          <div class="viz-block">
-            <strong>3. Model Performance (ROC Curve)</strong>
-            <img src="asset/p4_roc.png" alt="ROC Curve" />
-            <p>Model evaluation results indicating the effectiveness of the logistic regression model.</p>
-          </div>
-          <h3>Conclusion</h3>
-          <p>By estimating default probabilities, the analysis supports risk-based lending decisions and highlights the role of data-driven approaches in financial risk management.</p>
-        </div>
-        <div class="modal-side">
-          <div class="detail-block">
-            <h4>Tools Used</h4>
-            <div class="project-tags">
-              <span class="tag">Excel</span>
-              <span class="tag">R</span>
-              <span class="tag">Python</span>
-            </div>
-          </div>
-          <div class="detail-block">
-            <h4>Key Findings</h4>
-            <p>✅ Certain borrower characteristics significantly influence default risk.</p>
-            <p>✅ Logistic regression effectively estimates default probabilities.</p>
-            <p>✅ Model provides interpretable results for credit decision-making.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 5: Audit Dashboard -->
-  <div id="modal-audit" class="modal-overlay">
-    <div class="modal-content">
-      <button class="close-modal" onclick="closeModal('modal-audit')">✕</button>
-      <div class="modal-header">
-        <h2>Audit the Dashboard — DSN AI Bootcamp 2026</h2>
-        <p>Data auditing, claim verification, and dashboard rebuild for a retail transaction dataset</p>
-      </div>
-      <div class="modal-grid">
-        <div class="modal-main">
-          <img src="asset/project1_dashboard.png" alt="Audit Dashboard" class="modal-img" />
-          <h3>Problem Statement</h3>
-          <p>Management had built a dashboard and made 8 business claims based on it. The task was to independently audit the underlying dataset, validate the data quality, test each claim, and rebuild a corrected dashboard that accurately reflected the data.</p>
-          <h3>Data Description</h3>
-          <p>A 432-row retail transaction dataset containing sales, cost, and profit records. The dataset had quality issues including duplicate rows and blank cost fields that were being silently read as zero, distorting profit calculations.</p>
-          <h3>Data Cleaning</h3>
-          <ul>
-            <li>Identified and removed 12 duplicate rows, leaving 420 valid records.</li>
-            <li>Detected 31 blank cost fields incorrectly treated as zero in the original dashboard.</li>
-            <li>Validated data types, ranges, and referential integrity across all fields.</li>
-          </ul>
-          <h3>Claim Testing</h3>
-          <ul>
-            <li>Tested all 8 management claims against the cleaned dataset.</li>
-            <li>7 of 8 claims were factually wrong; 1 was misleading due to the blank cost error.</li>
-            <li>The original dashboard overstated total profit by <strong>₦2,026,845</strong> because of the 31 blank cost fields being read as zero.</li>
-          </ul>
-          <h3>Methodology</h3>
-          <ul>
-            <li>Data cleaning and deduplication in Excel.</li>
-            <li>SQL queries to verify aggregations and cross-check claims.</li>
-            <li>Rebuilt dashboard in Power BI using the corrected dataset.</li>
-          </ul>
-          <h3>Conclusion</h3>
-          <p>This project demonstrates the critical importance of data auditing before reporting. A single data quality issue — blank cost fields read as zero — cascaded into a ₦2M+ profit overstatement. The rebuilt dashboard corrects all identified errors and provides an accurate view of business performance.</p>
-        </div>
-        <div class="modal-side">
-          <div class="detail-block">
-            <h4>Tools Used</h4>
-            <div class="project-tags">
-              <span class="tag">Excel</span>
-              <span class="tag">Power BI</span>
-              <span class="tag">SQL</span>
-            </div>
-          </div>
-          <div class="detail-block">
-            <h4>Key Findings</h4>
-            <p>✅ 420 valid rows after removing 12 duplicates.</p>
-            <p>✅ 7 of 8 management claims were incorrect.</p>
-            <p>✅ 1 claim misleading due to blank cost fields.</p>
-            <p>✅ Profit overstated by ₦2,026,845 in original dashboard.</p>
-            <p>✅ Root cause: 31 blank cost fields read as zero.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 6: Asymmetric GARCH Thesis -->
-  <div id="modal-thesis-garch" class="modal-overlay">
-    <div class="modal-content">
-      <button class="close-modal" onclick="closeModal('modal-thesis-garch')">✕</button>
-      <div class="modal-header">
-        <h2>Efficiency of Asymmetric GARCH Estimators for Nigerian Naira Exchange Rates</h2>
-        <p>Undergraduate thesis — modeling Naira volatility across four currency pairs</p>
-      </div>
-      <div class="modal-grid">
-        <div class="modal-main">
-          <div class="project-thumb-placeholder" style="height:180px; border-radius:8px; margin-bottom:20px; border:1px solid var(--border);"><i class="fa-solid fa-chart-line fa-2x"></i></div>
-          <h3>Problem Statement</h3>
-          <p>Standard symmetric GARCH models treat positive and negative shocks equally, which is unrealistic in currency markets where bad news often triggers larger volatility responses than good news. This thesis evaluated whether asymmetric GARCH specifications provide more efficient volatility estimates for the Nigerian Naira against four major currencies.</p>
-          <h3>Data Description</h3>
-          <p>Daily exchange rate data for the Nigerian Naira against USD, GBP, EUR, and CNY, sourced from the Central Bank of Nigeria (CBN). Log returns were computed for each pair prior to modeling.</p>
-          <h3>Data Preparation</h3>
-          <ul>
-            <li>Computed log returns for all four currency pairs.</li>
-            <li>Conducted descriptive statistics including skewness, kurtosis, and Jarque-Bera tests.</li>
-            <li>Detected and corrected a data error that had artificially inflated USD/CNY kurtosis.</li>
-            <li>Tested for stationarity (ADF) and ARCH effects (ARCH-LM test).</li>
-          </ul>
-          <h3>Methodology</h3>
-          <ul>
-            <li>Estimated symmetric GARCH(1,1) as benchmark.</li>
-            <li>Fitted asymmetric models: TGARCH (GJR-GARCH), EGARCH, and APARCH.</li>
-            <li>Applied both Normal and Student-t innovation distributions.</li>
-            <li>Model selection via AIC, BIC, log-likelihood, and Nyblom stability tests.</li>
-            <li>Residual diagnostics: standardized residuals, ACF/PACF, sign-bias tests.</li>
-          </ul>
-          <h3>Conclusion</h3>
-          <p>TGARCH under Student-t innovations was the best-fitting model across all four currency pairs, confirming the presence of leverage effects in Naira exchange rate volatility. The data correction also materially changed the distributional properties of the USD/CNY series, underscoring the importance of data quality checks before model estimation.</p>
-        </div>
-        <div class="modal-side">
-          <div class="detail-block">
-            <h4>Tools Used</h4>
-            <div class="project-tags">
-              <span class="tag">R</span>
-              <span class="tag">rugarch</span>
-              <span class="tag">tseries</span>
-              <span class="tag">FinTS</span>
-              <span class="tag">moments</span>
-              <span class="tag">Quarto</span>
-            </div>
-          </div>
-          <div class="detail-block">
-            <h4>Key Findings</h4>
-            <p>✅ TGARCH (Student-t) best-fitting model across USD, GBP, EUR, CNY.</p>
-            <p>✅ Leverage effects confirmed in all four currency pairs.</p>
-            <p>✅ Asymmetric models outperform symmetric GARCH(1,1).</p>
-            <p>✅ Data error corrected — had inflated USD/CNY kurtosis.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 7: Climate Extremes -->
-  <div id="modal-climate" class="modal-overlay">
-    <div class="modal-content">
-      <button class="close-modal" onclick="closeModal('modal-climate')">✕</button>
-      <div class="modal-header">
-        <h2>Spatial Analysis of Climate Extremes Across Nigeria</h2>
-        <p>EOF/PCA applied to ETCCDI climate extreme indices</p>
-      </div>
-      <div class="modal-grid">
-        <div class="modal-main">
-          <div class="project-thumb-placeholder" style="height:180px; border-radius:8px; margin-bottom:20px; border:1px solid var(--border);"><i class="fa-solid fa-earth-africa fa-2x"></i></div>
-          <h3>Problem Statement</h3>
-          <p>Nigeria's climate is highly heterogeneous — the Sahel in the north, tropical savanna in the middle belt, and equatorial rainforest in the south. Understanding how climate extremes vary spatially across this range is critical for adaptation planning. This project applied dimensionality reduction techniques to summarize spatial patterns in nine climate extreme indices simultaneously.</p>
-          <h3>Data Description</h3>
-          <p>Gridded or station-based data for nine ETCCDI climate extreme indices, including TXx (max of daily max temperature), TX90p (warm days percentage), PRCPTOT (annual total precipitation), Rx5day (max 5-day precipitation), and five additional temperature and precipitation indices across Nigerian weather stations or grid points.</p>
-          <h3>Methodology</h3>
-          <ul>
-            <li>Standardized all nine climate indices for comparability.</li>
-            <li>Applied Empirical Orthogonal Function (EOF) / Principal Component Analysis (PCA) to the combined index matrix.</li>
-            <li>Extracted leading EOFs explaining the dominant modes of spatial variability.</li>
-            <li>Mapped EOF loading patterns to identify regional climate signatures.</li>
-            <li>Plotted PC score time series to examine temporal evolution of each mode.</li>
-            <li>Produced scree plot to determine number of significant components.</li>
-          </ul>
-          <h3>Conclusion</h3>
-          <p>The EOF decomposition successfully separated the spatial patterns of climate extremes into interpretable leading modes, revealing distinct north–south and coastal–inland contrasts in both temperature and precipitation extremes across Nigeria.</p>
-        </div>
-        <div class="modal-side">
-          <div class="detail-block">
-            <h4>Tools Used</h4>
-            <div class="project-tags">
-              <span class="tag">R</span>
-              <span class="tag">EOF/PCA</span>
-              <span class="tag">ggplot2</span>
-              <span class="tag">Climate Analysis</span>
-            </div>
-          </div>
-          <div class="detail-block">
-            <h4>Key Findings</h4>
-            <p>✅ Leading EOFs reveal north–south and coastal–inland climate contrasts.</p>
-            <p>✅ Temperature extremes (TXx, TX90p) and precipitation (PRCPTOT, Rx5day) have distinct spatial loadings.</p>
-            <p>✅ PCA reduces 9 indices to interpretable regional patterns.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 8: Genetics -->
-  <div id="modal-genetics" class="modal-overlay">
-    <div class="modal-content">
-      <button class="close-modal" onclick="closeModal('modal-genetics')">✕</button>
-      <div class="modal-header">
-        <h2>Comparative Genetic & Agronomic Analysis of Okra and Maize Varieties</h2>
-        <p>Variety trial analysis with genotypic/phenotypic path analysis and genetic parameters</p>
-      </div>
-      <div class="modal-grid">
-        <div class="modal-main">
-          <div class="project-thumb-placeholder" style="height:180px; border-radius:8px; margin-bottom:20px; border:1px solid var(--border);"><i class="fa-solid fa-seedling fa-2x"></i></div>
-          <h3>Problem Statement</h3>
-          <p>Selecting high-performing crop varieties and optimal fertilizer treatments requires rigorous statistical analysis of variety trial data. This group project analyzed agronomic and genetic performance across okra and maize variety trials to identify superior genotypes and recommend best management practices.</p>
-          <h3>Data Description</h3>
-          <p>Multi-environment variety trial datasets for okra and maize, including yield and key agronomic traits measured under different fertilizer treatment combinations. Data sourced from field trial records.</p>
-          <h3>Methodology</h3>
-          <ul>
-            <li>Analysis of Variance (ANOVA) using the <code>agricolae</code> package in R.</li>
-            <li>Mean separation with Duncan's Multiple Range Test (DMRT).</li>
-            <li>Genotypic and phenotypic correlation analysis.</li>
-            <li>Path coefficient analysis (direct and indirect effects on yield).</li>
-            <li>Estimation of genetic parameters: GCV%, PCV%, heritability (broad sense), and genetic advance (GA%).</li>
-            <li>Reported using R Markdown.</li>
-          </ul>
-          <h3>Conclusion</h3>
-          <p>The analysis identified best-performing varieties and fertilizer treatments for each crop. High heritability estimates for key traits in the maize datasets indicate that selection for those traits would be effective. Path analysis revealed the direct contributors to yield, supporting targeted breeding decisions.</p>
-        </div>
-        <div class="modal-side">
-          <div class="detail-block">
-            <h4>Tools Used</h4>
-            <div class="project-tags">
-              <span class="tag">R</span>
-              <span class="tag">agricolae</span>
-              <span class="tag">R Markdown</span>
-              <span class="tag">ANOVA</span>
-            </div>
-          </div>
-          <div class="detail-block">
-            <h4>Key Findings</h4>
-            <p>✅ Best-performing varieties identified per crop and objective.</p>
-            <p>✅ High heritability estimates for key maize yield traits.</p>
-            <p>✅ Path analysis identified primary direct contributors to yield.</p>
-            <p>✅ GCV%, PCV%, and genetic advance computed for all maize traits.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 9: Sugar Dissolution -->
-  <div id="modal-sugar" class="modal-overlay">
-    <div class="modal-content">
-      <button class="close-modal" onclick="closeModal('modal-sugar')">✕</button>
-      <div class="modal-header">
-        <h2>Effect of Water Temperature & Stirring Speed on Sugar Dissolution</h2>
-        <p>3² full factorial experiment with ANOVA</p>
-      </div>
-      <div class="modal-grid">
-        <div class="modal-main">
-          <div class="project-thumb-placeholder" style="height:180px; border-radius:8px; margin-bottom:20px; border:1px solid var(--border);"><i class="fa-solid fa-flask fa-2x"></i></div>
-          <h3>Problem Statement</h3>
-          <p>Understanding how physical conditions affect dissolution rate has practical applications in food science and industrial processes. This experiment investigated whether water temperature, stirring speed, and their interaction significantly affect the time it takes for sugar to fully dissolve.</p>
-          <h3>Experimental Design</h3>
-          <p>A 3² full factorial design with two factors, each at three levels:</p>
-          <ul>
-            <li><strong>Factor A — Water Temperature:</strong> Low, Medium, High</li>
-            <li><strong>Factor B — Stirring Speed:</strong> Low, Medium, High</li>
-            <li>Response variable: Sugar dissolution time (seconds)</li>
-          </ul>
-          <h3>Methodology</h3>
-          <ul>
-            <li>Designed the experiment using a balanced 3² factorial layout.</li>
-            <li>Collected dissolution time measurements across all 9 treatment combinations.</li>
-            <li>Performed two-way ANOVA to test main effects and interaction effect.</li>
-            <li>Assessed assumptions: normality, homogeneity of variance.</li>
-            <li>Interpreted interaction plots to identify optimal treatment combinations.</li>
-          </ul>
-          <h3>Conclusion</h3>
-          <p>The factorial design allowed simultaneous estimation of the individual and combined effects of temperature and stirring speed on dissolution time, providing a more efficient and informative analysis than one-factor-at-a-time experiments.</p>
-        </div>
-        <div class="modal-side">
-          <div class="detail-block">
-            <h4>Tools Used</h4>
-            <div class="project-tags">
-              <span class="tag">R</span>
-              <span class="tag">Excel</span>
-              <span class="tag">Factorial Design</span>
-              <span class="tag">ANOVA</span>
-            </div>
-          </div>
-          <div class="detail-block">
-            <h4>Design Summary</h4>
-            <p>✅ 3² full factorial — 9 treatment combinations.</p>
-            <p>✅ Two factors: temperature & stirring speed.</p>
-            <p>✅ Two-way ANOVA with interaction term.</p>
-            <p>⏳ Final results to be updated on completion.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 10: Bread Optimization -->
-  <div id="modal-bread" class="modal-overlay">
-    <div class="modal-content">
-      <button class="close-modal" onclick="closeModal('modal-bread')">✕</button>
-      <div class="modal-header">
-        <h2>Artisanal Bread Optimization Study</h2>
-        <p>3² factorial design for optimizing artisanal bread production parameters</p>
-      </div>
-      <div class="modal-grid">
-        <div class="modal-main">
-          <div class="project-thumb-placeholder" style="height:180px; border-radius:8px; margin-bottom:20px; border:1px solid var(--border);"><i class="fa-solid fa-bread-slice fa-2x"></i></div>
-          <h3>Problem Statement</h3>
-          <p>Artisanal bread quality depends heavily on production parameters such as fermentation time and baking temperature. Identifying the optimal combination of these parameters can improve consistency and quality outcomes. This project applied a structured factorial design to explore these relationships.</p>
-          <h3>Experimental Design</h3>
-          <p>A 3² full factorial design applied to two key bread production factors at three levels each, measuring a quality response variable (such as loaf volume, texture score, or crust quality) across all 9 treatment combinations.</p>
-          <h3>Methodology</h3>
-          <ul>
-            <li>Defined factors and levels using a 3² factorial layout.</li>
-            <li>Collected quality measurements across all treatment combinations.</li>
-            <li>Performed ANOVA to test factor significance and interaction.</li>
-            <li>Generated PDF report programmatically using Python and ReportLab.</li>
-          </ul>
-          <h3>Conclusion</h3>
-          <p>The factorial approach provided a systematic, efficient method for identifying optimal bread production parameters. The automated PDF report demonstrates integration of statistical analysis with programmatic reporting.</p>
-        </div>
-        <div class="modal-side">
-          <div class="detail-block">
-            <h4>Tools Used</h4>
-            <div class="project-tags">
-              <span class="tag">Python</span>
-              <span class="tag">ReportLab</span>
-              <span class="tag">Factorial Design</span>
-              <span class="tag">ANOVA</span>
-            </div>
-          </div>
-          <div class="detail-block">
-            <h4>Key Highlights</h4>
-            <p>✅ 3² factorial design — 9 treatment combinations.</p>
-            <p>✅ PDF report auto-generated with Python/ReportLab.</p>
-            <p>✅ ANOVA for main effects and interaction.</p>
-            <p>⏳ Final results to be updated on completion.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 11: Stochastic Processes -->
-  <div id="modal-stochastic" class="modal-overlay">
-    <div class="modal-content">
-      <button class="close-modal" onclick="closeModal('modal-stochastic')">✕</button>
-      <div class="modal-header">
-        <h2>Stochastic Processes — Markov Chains, Poisson Processes & Queueing Theory</h2>
-        <p>Computational coursework combining theory, derivation, and simulation</p>
-      </div>
-      <div class="modal-grid">
-        <div class="modal-main">
-          <div class="project-thumb-placeholder" style="height:180px; border-radius:8px; margin-bottom:20px; border:1px solid var(--border);"><i class="fa-solid fa-diagram-project fa-2x"></i></div>
-          <h3>Overview</h3>
-          <p>This coursework covered foundational and applied topics in stochastic processes, bridging mathematical theory with computational implementation. Topics spanned discrete and continuous-time processes, with a focus on practical modeling applications.</p>
-          <h3>Topics Covered</h3>
-          <ul>
-            <li><strong>Markov Chains:</strong> Transition matrices, steady-state distributions, absorbing states, and classification of states.</li>
-            <li><strong>Poisson Processes:</strong> Arrival rate modeling, inter-arrival times, and compound Poisson processes.</li>
-            <li><strong>Queueing Theory:</strong> M/M/1 and M/M/c queue models, traffic intensity, mean waiting time, and system utilization.</li>
-          </ul>
-          <h3>Computational Work</h3>
-          <ul>
-            <li>Simulated Markov chain trajectories and estimated stationary distributions.</li>
-            <li>Simulated Poisson arrival processes and verified theoretical properties.</li>
-            <li>Computed queue performance metrics and compared simulated vs. theoretical values.</li>
-          </ul>
-          <h3>Conclusion</h3>
-          <p>The coursework demonstrates the ability to translate stochastic theory into working computational models. Simulation-based verification of theoretical results builds intuition for applying these models in real-world contexts such as network traffic, service systems, and financial modeling.</p>
-        </div>
-        <div class="modal-side">
-          <div class="detail-block">
-            <h4>Tools Used</h4>
-            <div class="project-tags">
-              <span class="tag">R</span>
-              <span class="tag">Python</span>
-              <span class="tag">Simulation</span>
-            </div>
-          </div>
-          <div class="detail-block">
-            <h4>Topics</h4>
-            <p>✅ Markov chains & steady-state analysis.</p>
-            <p>✅ Poisson process simulation.</p>
-            <p>✅ M/M/1 & M/M/c queueing models.</p>
-            <p>✅ Theory verified via simulation.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 12: Nigeria Digital Payments -->
-  <div id="modal-payments" class="modal-overlay">
-    <div class="modal-content">
-      <button class="close-modal" onclick="closeModal('modal-payments')">✕</button>
-      <div class="modal-header">
-        <h2>Nigeria Digital Payments Q1 2026 — Power BI Application</h2>
-        <p>End-to-end multi-page analytics application built on NIBSS payment system data</p>
-      </div>
-      <div class="modal-grid">
-        <div class="modal-main">
-          <img src="asset/p12_payments_overview.png" alt="Overview Page" class="modal-img" />
-
-          <h3>Objective</h3>
-          <p>Built a multi-page interactive analytics application to visualize transaction volume, channel dominance, and year-over-year growth across the Nigerian digital payment ecosystem using NIBSS data. The application is designed for executive-level consumption with trillion-scale figures formatted for clarity.</p>
-
-          <h3>Data Modeling</h3>
-          <p>Engineered a robust relational data model joining transaction fact tables with monthly time series data using a custom period bridging table. This structure enabled seamless cross-page filtering while maintaining accurate aggregations across all four report pages.</p>
-
-          <h3>Advanced DAX</h3>
-          <p>Developed dynamic measures utilizing <code>TREATAS</code> and <code>ISBLANK</code> logic to synchronize parameter slicers across four independent report pages while maintaining visual stability. Measures handle trillion-level figures with custom formatting for readability.</p>
-
-          <h3>Application Design</h3>
-          <p>Designed a professional dark mode UI with a consistent navy and gold color scheme, intuitive tab navigation mirroring the four report pages (Overview, Channels, Trend, Insights), synchronized cross-filtering, and custom formatted tooltips tailored for trillion-level figures.</p>
-
-          <h3>Report Pages</h3>
-
-          <div class="viz-block">
-            <strong>1. Overview — KPI summary & channel breakdown</strong>
-            <img src="asset/p12_payments_overview.png" alt="Overview Page" />
-            <p>Total Transaction Value: ₦1.05 Quadrillion · POS Transactions: 2.92 Billion · POS Volume YoY: -19.90% · Deployed POS Terminals: 5.56 Million. Donut chart shows share of value by channel; bar chart ranks channels by transaction value.</p>
-          </div>
-
-          <div class="viz-block">
-            <strong>2. Channels — Treemap of transaction value by channel</strong>
-            <img src="asset/p12_payments_channels.png" alt="Channels Page" />
-            <p>Treemap visualization makes channel dominance immediately visible. Web Pay (₦529.82T) occupies over half the total area, followed by NIP (₦320.76T), Mobile Pay (₦112.12T), POS (₦59.33T), and ATM (₦26.30T).</p>
-          </div>
-
-          <div class="viz-block">
-            <strong>3. Trend — POS monthly trend line</strong>
-            <img src="asset/p12_payments_trend.png" alt="Trend Page" />
-            <p>Area chart tracking POS transaction value across January–March 2026. Peak in February (₦6.58T) with decline into March (₦6.13T), consistent with the broader YoY volume contraction narrative.</p>
-          </div>
-
-          <div class="viz-block">
-            <strong>4. Insights — Executive narrative page</strong>
-            <img src="asset/p12_payments_insights.png" alt="Insights Page" />
-            <p>Structured executive insights summarizing Web Pay dominance, NIP and Mobile Pay secondary adoption, physical terminal decline, and the cashless shift away from ATM and POS channels.</p>
-          </div>
-
-          <h3>Conclusion</h3>
-          <p>This application demonstrates end-to-end Power BI development — from data modeling and advanced DAX to professional UI design. The insights reveal a clear structural shift in Nigeria's payment landscape: digital endpoints are displacing physical channels, with Web Pay and NIP together accounting for over 80% of total transaction value in Q1 2026.</p>
-        </div>
-        <div class="modal-side">
-          <div class="detail-block">
-            <h4>Tools Used</h4>
-            <div class="project-tags">
-              <span class="tag">Power BI</span>
-              <span class="tag">DAX</span>
-              <span class="tag">Data Modeling</span>
-              <span class="tag">TREATAS</span>
-            </div>
-          </div>
-          <div class="detail-block">
-            <h4>Data Source</h4>
-            <p>NIBSS Payment System Records Q1 2026</p>
-          </div>
-          <div class="detail-block">
-            <h4>Key Insights</h4>
-            <p>✅ Total value: ₦1.05 Quadrillion across Q1 2026.</p>
-            <p>✅ Web Pay dominates at ₦529.82T — over 50% market share.</p>
-            <p>✅ NIP: ₦320.76T · Mobile Pay: ₦112.12T.</p>
-            <p>✅ POS volume down 19.90% YoY — structural decline.</p>
-            <p>✅ ATM: lowest channel at ₦26.30T — cashless shift confirmed.</p>
-            <p>✅ 4-page app with synchronized cross-page slicers.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <hr class="divider" />
-
-  <!-- ── SKILLS ── -->
-  <section class="section" id="skills">
-    <p class="section-label">Expertise</p>
-    <h2 class="section-title">Skills & Tools</h2>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <h4>Languages & Libraries</h4>
-        <div class="skill-pills">
-          <span class="skill-pill">Python</span>
-          <span class="skill-pill">pandas</span>
-          <span class="skill-pill">scikit-learn</span>
-          <span class="skill-pill">R</span>
-          <span class="skill-pill">tidyverse</span>
-          <span class="skill-pill">SQL</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <h4>Analysis & Modeling</h4>
-        <div class="skill-pills">
-          <span class="skill-pill">Time Series</span>
-          <span class="skill-pill">ARIMA</span>
-          <span class="skill-pill">GARCH</span>
-          <span class="skill-pill">Risk Modeling</span>
-          <span class="skill-pill">Hypothesis Testing</span>
-          <span class="skill-pill">Regression</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <h4>Visualization & Tools</h4>
-        <div class="skill-pills">
-          <span class="skill-pill">Tableau</span>
-          <span class="skill-pill">Power BI</span>
-          <span class="skill-pill">Matplotlib</span>
-          <span class="skill-pill">Seaborn</span>
-          <span class="skill-pill">Excel (VBA)</span>
-          <span class="skill-pill">EViews</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <h4>Workflow</h4>
-        <div class="skill-pills">
-          <span class="skill-pill">Git / GitHub</span>
-          <span class="skill-pill">Jupyter</span>
-          <span class="skill-pill">RStudio</span>
-          <span class="skill-pill">Data Cleaning</span>
-          <span class="skill-pill">EDA</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="divider" />
-
-  <!-- ── EXPERIENCE ── -->
-  <section class="section" id="experience">
-    <p class="section-label">Career</p>
-    <h2 class="section-title">Experience</h2>
-    <div class="timeline">
-
-      <div class="timeline-item">
-        <div class="timeline-header">
-          <span class="timeline-role">Statistics Intern</span>
-          <span class="timeline-date">Jun 2025 — Oct 2025</span>
-        </div>
-        <div class="timeline-org">University of Ibadan Microfinance Bank · Ibadan, Nigeria</div>
-        <ul class="timeline-bullets">
-          <li>Directed data validation workflows using <strong>Python, SQL, and dbt</strong>, detecting and eliminating <strong>2,500+ anomalies</strong> and achieving <strong>99.9% data integrity</strong> across three bank program KPI dashboards reviewed weekly by executives.</li>
-          <li>Executed data cleaning on financial and operations data over a 12-week initiative, <strong>decreasing data anomalies by 20%</strong> and ensuring integrity for bank program KPI reports.</li>
-          <li>Developed interactive <strong>Tableau dashboards</strong> visualizing enrollment and financial KPIs for weekly executive reviews, <strong>increasing report accessibility by 25%</strong>.</li>
-          <li>Created <strong>Looker and Metabase dashboards</strong> that tracked the enrollment funnel and financial trends.</li>
-          <li>Implemented <strong>dbt data quality checks</strong>, reducing data discrepancies by <strong>15%</strong> in downstream reporting.</li>
-          <li>Defined key performance indicators with finance and operations teams to guide bank program decisions.</li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <hr class="divider" />
-
-  <!-- ── EDUCATION ── -->
-  <section class="section" id="education">
-    <p class="section-label">Academic</p>
-    <h2 class="section-title">Education</h2>
-    <div class="timeline">
-
-      <div class="timeline-item">
-        <div class="timeline-header">
-          <span class="timeline-role">B.Tech Statistics — Second Class</span>
-          <span class="timeline-date">2026</span>
-        </div>
-        <div class="timeline-org">Federal University of Technology, Akure (FUTA)</div>
-        <ul class="timeline-bullets">
-          <li><strong>Thesis:</strong> A Comprehensive Analysis of Asymmetric GARCH Estimators in Modeling Volatility in the Nigerian Exchange Rate</li>
-          <li>Modeled Naira volatility against USD, GBP, EUR, and CNY — TGARCH under Student-t innovations was the best-fitting model across all four currency pairs.</li>
-          <li>Detected and corrected a data error that had artificially inflated USD/CNY kurtosis prior to modeling.</li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <hr class="divider" />
-
-  <!-- ── CONTACT ── -->
-  <section class="section" id="contact">
-    <p class="section-label">Let's Talk</p>
-    <h2 class="section-title">Get in Touch</h2>
-    <p style="color:var(--muted); max-width:480px; margin:0 auto; font-size:15px;">
-      Open to data analyst roles, freelance projects, and collaborations. Feel free to reach out.
-    </p>
-    <div class="contact-links">
-      <a class="contact-link" href="mailto:samuelokikijesu3@gmail.com">
-        <span class="contact-icon"><i class="fa-solid fa-envelope"></i></span> Email
-      </a>
-      <a class="contact-link" href="https://www.linkedin.com/in/owoseni-samuel-0185b8266" target="_blank" rel="noopener">
-        <span class="contact-icon"><i class="fa-brands fa-linkedin"></i></span> LinkedIn
-      </a>
-      <a class="contact-link" href="https://github.com/SAMUELSONAK" target="_blank" rel="noopener">
-        <span class="contact-icon"><i class="fa-brands fa-github"></i></span> GitHub
-      </a>
-      <a class="contact-link" href="https://x.com/SAMUELSON0001" target="_blank" rel="noopener">
-        <span class="contact-icon"><i class="fa-brands fa-x-twitter"></i></span> X
-      </a>
-      <a class="contact-link" href="https://instagram.com/SAMUELSON0001" target="_blank" rel="noopener">
-        <span class="contact-icon"><i class="fa-brands fa-instagram"></i></span> Instagram
-      </a>
-      <a class="contact-link" href="https://wa.me/2348159617030" target="_blank" rel="noopener">
-        <span class="contact-icon"><i class="fa-brands fa-whatsapp"></i></span> WhatsApp
-      </a>
-      <a class="contact-link" href="Resume.pdf" download>
-        <span class="contact-icon"><i class="fa-solid fa-file-arrow-down"></i></span> Download CV
-      </a>
-    </div>
-  </section>
-
-  <!-- ── FOOTER ── -->
-  <footer>
-    <p>© 2026 Owoseni Samuel — Data Analyst</p>
-    <p style="margin-top:6px">View source on <a href="https://github.com/SAMUELSONAK/SAMUELSONAK.github.io" target="_blank" rel="noopener">GitHub</a></p>
-  </footer>
-
-  <!-- ── SCRIPTS ── -->
-  <script>
-    // Theme toggle
-    function toggleTheme() {
-      const html = document.documentElement;
-      const current = html.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-    }
-
-    // Persist theme across page loads
-    (function () {
-      const saved = localStorage.getItem('theme');
-      if (saved) document.documentElement.setAttribute('data-theme', saved);
-    })();
-
-    // Mobile menu
-    function toggleMenu() {
-      document.getElementById('mobileMenu').classList.toggle('open');
-    }
-    function closeMenu() {
-      document.getElementById('mobileMenu').classList.remove('open');
-    }
-
-    // Project filtering
-    function filterProjects(btn) {
-      const filter = btn.getAttribute('data-filter');
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.project-card').forEach(card => {
-        const cats = card.getAttribute('data-categories') || '';
-        if (filter === 'all' || cats.split(' ').includes(filter)) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-    }
-
-    // Modals
-    function openModal(id) {
-      const modal = document.getElementById(id);
-      if (modal) {
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      }
-    }
-    function closeModal(id) {
-      const modal = document.getElementById(id);
-      if (modal) {
-        modal.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-    }
-    window.addEventListener('click', function (e) {
-      if (e.target.classList.contains('modal-overlay')) {
-        e.target.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        document.querySelectorAll('.modal-overlay.active').forEach(m => {
-          m.classList.remove('active');
-          document.body.style.overflow = '';
-        });
-      }
-    });
-
-    // Active nav link on scroll
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a');
-    window.addEventListener('scroll', () => {
-      let current = '';
-      sections.forEach(s => {
-        if (window.scrollY >= s.offsetTop - 80) current = s.id;
-      });
-      navLinks.forEach(a => {
-        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--text)' : '';
-      });
-    });
-  </script>
-
 </body>
 </html>

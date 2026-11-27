@@ -58,10 +58,17 @@
       height: 46px;
       border: 1px solid rgba(255,255,255,.22);
       border-radius: 50%;
+      overflow: hidden;
       display: grid;
       place-items: center;
       font: 500 13px DM Mono, monospace;
       color: var(--lime);
+    }
+    .rail-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 10%;
     }
     .rail-name {
       margin-top: 42px;
@@ -142,6 +149,39 @@
       border-bottom: 1px solid transparent;
     }
     .topbar-links a:hover { border-color: var(--ink); }
+    .mobile-menu-toggle {
+      display: none;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      padding: 8px 11px;
+      cursor: pointer;
+      font: 500 10px DM Mono, monospace;
+      text-transform: uppercase;
+    }
+    .mobile-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: grid;
+      padding: 8px 18px 14px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 12px 24px rgba(17,21,18,.1);
+    }
+    .mobile-menu[hidden] { display: none; }
+    .mobile-menu a {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 12px;
+      text-decoration: none;
+    }
+    .mobile-menu a:last-child { border-bottom: 0; }
 
     .hero {
       min-height: calc(100vh - 72px);
@@ -321,6 +361,14 @@
       text-transform: uppercase;
       opacity: .72;
     }
+    .work-status {
+      border: 1px solid rgba(220,105,63,.45);
+      border-radius: 999px;
+      padding: 3px 8px;
+      color: #a64e2e;
+      font: 500 9px DM Mono, monospace;
+      text-transform: uppercase;
+    }
 
     .btn-case {
       margin-top: 12px;
@@ -460,6 +508,7 @@
       .rail-status { margin-top: 12px; }
       .topbar { height: 58px; padding: 0 18px; }
       .topbar-links { display: none; }
+      .mobile-menu-toggle { display: inline-flex; margin-left: auto; }
       .hero { min-height: 620px; padding: 32px 18px 20px; }
       .hero-main { grid-template-columns: 1fr; align-items: start; }
       .hero h1 { font-size: clamp(48px, 14vw, 72px); }
@@ -620,11 +669,11 @@
 <body>
   <div class="shell">
     <aside class="rail">
-      <div class="rail-mark">OS</div>
+      <div class="rail-mark"><img src="asset/avatar.jpg" alt="" /></div>
       <div class="rail-name">Owoseni<strong>Samuel.</strong></div>
       <div class="rail-role">Data Analyst<br>Statistician · BI</div>
       <nav class="rail-nav" aria-label="Portfolio sections">
-        <a href="#work">Selected work</a>
+        <a href="#work">Case Studies</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Capabilities</a>
         <a href="#contact">Contact</a>
@@ -634,17 +683,26 @@
 
     <main>
       <header class="topbar">
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu">
+          Menu <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
         <div class="topbar-links">
           <a href="mailto:samuelokikijesu3@gmail.com">Email</a>
           <a href="https://www.linkedin.com/in/owoseni-samuel-0185b8266" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/SAMUELSONAK" target="_blank" rel="noopener">GitHub</a>
         </div>
+        <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" hidden>
+          <a href="#work">Case Studies</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Capabilities</a>
+          <a href="#contact">Contact</a>
+        </nav>
       </header>
 
       <section class="hero" id="about">
         <div class="hero-index">
           <span class="label">Analysis · Modeling · Decisions</span>
-          <span class="label">NG / Remote</span>
+          <span class="label">Nigeria · Full-time · Remote</span>
         </div>
         <div class="hero-main">
           <h1>Making data<span class="outline">tell the truth.</span><span class="accent">Then act.</span></h1>
@@ -670,8 +728,7 @@
       <section class="section" id="work">
         <div class="section-head">
           <div>
-            <div class="section-kicker">01 / Case work</div>
-            <h2>Selected work</h2>
+            <h2>Selected Case Studies</h2>
           </div>
           <span class="section-count">12 projects</span>
         </div>
@@ -724,12 +781,12 @@
 
           <article class="work-card">
             <img class="work-image" src="asset/p9_sugar.png" alt="Sugar dissolution factorial experiment" loading="lazy" />
-            <div class="work-body"><span class="work-no">09</span><div><h3 class="work-title">Sugar Dissolution Factorial Study</h3><p class="work-desc">A 3² factorial experiment testing water temperature and stirring speed using full-factorial ANOVA.</p><div class="tags"><span class="tag">R</span><span class="tag">ANOVA</span><span class="tag">Experiment</span></div><button class="btn-case" onclick="openModal('modal-09')">View case study →</button></div></div>
+            <div class="work-body"><span class="work-no">09</span><div><h3 class="work-title">Sugar Dissolution Factorial Study</h3><p class="work-desc">A 3² factorial experiment testing water temperature and stirring speed using full-factorial ANOVA.</p><div class="tags"><span class="tag">R</span><span class="tag">ANOVA</span><span class="tag">Experiment</span><span class="work-status">In progress</span></div><button class="btn-case" onclick="openModal('modal-09')">View case study →</button></div></div>
           </article>
 
           <article class="work-card">
             <div class="work-placeholder" aria-hidden="true">10</div>
-            <div class="work-body"><span class="work-no">10</span><div><h3 class="work-title">Artisanal Bread Optimization</h3><p class="work-desc">Used a 3² factorial design to optimize bread production parameters. The report was generated with Python and ReportLab.</p><div class="tags"><span class="tag">Python</span><span class="tag">ReportLab</span><span class="tag">Factorial</span></div><button class="btn-case" onclick="openModal('modal-10')">View case study →</button></div></div>
+            <div class="work-body"><span class="work-no">10</span><div><h3 class="work-title">Artisanal Bread Optimization</h3><p class="work-desc">Used a 3² factorial design to optimize bread production parameters. The report was generated with Python and ReportLab.</p><div class="tags"><span class="tag">Python</span><span class="tag">ReportLab</span><span class="tag">Factorial</span><span class="work-status">In progress</span></div><button class="btn-case" onclick="openModal('modal-10')">View case study →</button></div></div>
           </article>
 
           <article class="work-card">
@@ -741,7 +798,7 @@
 
       <section class="section" id="experience">
         <div class="section-head">
-          <div><div class="section-kicker">02 / Field notes</div><h2>Experience</h2></div>
+          <div><h2>Experience</h2></div>
         </div>
         <div class="bento">
           <article class="experience">
@@ -758,7 +815,7 @@
           </article>
           <div class="side-stack">
             <article class="side-panel education">
-              <span class="label">03 / Education</span>
+              <span class="label">Education</span>
               <h3>B.Tech Statistics — Second Class</h3>
               <p>Federal University of Technology, Akure · 2026</p>
             </article>
@@ -767,13 +824,18 @@
               <h3>Asymmetric GARCH for Nigerian Exchange Rates</h3>
               <p>Modeled Naira volatility across USD, GBP, EUR and CNY. TGARCH under Student-t innovations fit all four currency pairs.</p>
             </article>
+            <article class="side-panel">
+              <span class="label">Certificate</span>
+              <h3>Internship Certificate</h3>
+              <p>Internboot · Issued 27 December 2025</p>
+            </article>
           </div>
         </div>
       </section>
 
       <section class="section" id="skills">
         <div class="section-head">
-          <div><div class="section-kicker">04 / Toolkit</div><h2>Capabilities</h2></div>
+          <div><h2>Capabilities</h2></div>
           <span class="section-count">End-to-end</span>
         </div>
         <div class="skills-grid">
@@ -786,7 +848,7 @@
 
       <section class="section contact-section" id="contact">
         <div>
-          <span class="label">05 / Start a conversation</span>
+          <span class="label">Start a conversation</span>
           <h2>Have data?<br>Let's find the signal.</h2>
         </div>
         <nav class="contact-links" aria-label="Contact links">
@@ -1247,11 +1309,8 @@
           <p class="modal-text">Balanced 3² factorial layout, two-way ANOVA, normality and homogeneity checks, interaction plots.</p>
         </div>
         <div>
-          <p class="modal-section-label">Key Findings</p>
-          <ul class="modal-findings">
-            <li>Factorial design allows simultaneous estimation of individual and combined effects.</li>
-            <li>Results pending finalization.</li>
-          </ul>
+          <p class="modal-section-label">Current status</p>
+          <p class="modal-text">The experimental design and interaction plot are documented; final statistical results are not included yet.</p>
         </div>
         <div>
           <p class="modal-section-label">Interaction Plot</p>
@@ -1296,11 +1355,8 @@
           <p class="modal-text">Defined factors and levels, collected quality measurements, two-way ANOVA, automated PDF report generated with Python and ReportLab.</p>
         </div>
         <div>
-          <p class="modal-section-label">Key Findings</p>
-          <ul class="modal-findings">
-            <li>Systematic factorial approach identifies optimal production parameters.</li>
-            <li>Results pending finalization.</li>
-          </ul>
+          <p class="modal-section-label">Current status</p>
+          <p class="modal-text">The factorial design and reporting workflow are documented; final results are not included yet.</p>
         </div>
       </div>
     </div>
@@ -1407,6 +1463,21 @@
   </div>
 
   <script>
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function setMobileMenuOpen(isOpen) {
+      mobileMenu.hidden = !isOpen;
+      mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    mobileMenuToggle.addEventListener('click', function() {
+      setMobileMenuOpen(mobileMenu.hidden);
+    });
+    mobileMenu.addEventListener('click', function(e) {
+      if (e.target.closest('a')) setMobileMenuOpen(false);
+    });
+
     function openModal(id) {
       const overlay = document.getElementById(id);
       if (!overlay) return;
@@ -1431,6 +1502,7 @@
     // close on Escape key
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
         document.querySelectorAll('.modal-overlay.open').forEach(function(el) {
           closeModal(el.id);
         });

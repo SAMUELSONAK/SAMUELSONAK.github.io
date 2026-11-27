@@ -322,6 +322,24 @@
       opacity: .72;
     }
 
+    .btn-case {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 1px solid currentColor;
+      padding: 5px 10px;
+      font: 500 10px DM Mono, monospace;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      cursor: pointer;
+      opacity: .78;
+      transition: opacity .2s;
+    }
+    .btn-case:hover { opacity: 1; }
+    .work-card.featured .btn-case { color: var(--paper); }
+
     .bento {
       display: grid;
       grid-template-columns: 1.15fr .85fr;
@@ -470,6 +488,133 @@
       .ticker-track { animation: none; }
       .work-card, .work-card:hover { transition: none; }
     }
+
+    /* ── Modals ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(17,21,18,.55);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-bottom: none;
+      overflow-y: auto;
+      transform: translateY(32px);
+      transition: transform .35s cubic-bezier(.22,.68,0,1.12);
+    }
+    .modal-overlay.open .modal-box {
+      transform: translateY(0);
+    }
+    .modal-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-head .modal-no {
+      font: 500 11px DM Mono, monospace;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted);
+    }
+    .modal-head h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -.03em;
+    }
+    .modal-close {
+      background: none;
+      border: 1px solid var(--line);
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background .2s;
+    }
+    .modal-close:hover { background: var(--paper-2); }
+    .modal-body {
+      padding: 28px 24px 36px;
+      display: grid;
+      gap: 22px;
+    }
+    .modal-section-label {
+      font: 500 10px DM Mono, monospace;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+    .modal-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .modal-tool-tag {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      font: 500 10px DM Mono, monospace;
+      text-transform: uppercase;
+    }
+    .modal-text { margin: 0; font-size: 13.5px; line-height: 1.65; }
+    .modal-findings {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+    .modal-findings li {
+      padding-left: 16px;
+      position: relative;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+    .modal-findings li::before { content: '—'; position: absolute; left: 0; color: var(--muted); }
+    .modal-images {
+      display: grid;
+      gap: 10px;
+    }
+    .modal-images img {
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+    }
+    .modal-img-cap {
+      font: 400 10px DM Mono, monospace;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    @media (max-width: 720px) {
+      .modal-box { max-height: 94vh; }
+      .modal-body { padding: 20px 16px 28px; }
+    }
   </style>
 </head>
 <body>
@@ -511,7 +656,7 @@
         <div class="hero-bottom">
           <p class="hero-copy">I turn messy financial, operational and research data into decisions that hold up, from ₦1.05 quadrillion in digital payments to asymmetric volatility risk.</p>
           <div class="hero-meta">Open to<br>Data analysis · BI · Research<br>Statistics · Forecasting</div>
-          <a class="cta" href="Resume.pdf" download>Download résumé <i class="fa-solid fa-arrow-down"></i></a>
+          <a class="cta" href="Owoseni%20Samuel.pdf" download>Download résumé <i class="fa-solid fa-arrow-down"></i></a>
         </div>
       </section>
 
@@ -534,62 +679,62 @@
         <div class="work-grid">
           <article class="work-card featured">
             <img class="work-image" src="asset/p12_payments_overview.png" alt="Nigeria Digital Payments dashboard" loading="lazy" />
-            <div class="work-body"><span class="work-no">12</span><div><h3 class="work-title">Nigeria Digital Payments Q1 2026</h3><p class="work-desc">A multi-page Power BI application covering ₦1.05 quadrillion in transaction value, channel dominance and YoY growth.</p><div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">SQL</span></div></div></div>
+            <div class="work-body"><span class="work-no">12</span><div><h3 class="work-title">Nigeria Digital Payments Q1 2026</h3><p class="work-desc">A multi-page Power BI application covering ₦1.05 quadrillion in transaction value, channel dominance and YoY growth.</p><div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">SQL</span></div><button class="btn-case" onclick="openModal('modal-12')">View case study →</button></div></div>
           </article>
 
           <article class="work-card">
             <img class="work-image" src="asset/p5_dashboard.png" alt="Audit dashboard" loading="lazy" />
-            <div class="work-body"><span class="work-no">05</span><div><h3 class="work-title">Audit the Dashboard</h3><p class="work-desc">Audited 432 retail records, testing 8 management claims against the data. Seven claims were wrong.</p><div class="tags"><span class="tag">Excel</span><span class="tag">SQL</span><span class="tag">Audit</span></div></div></div>
+            <div class="work-body"><span class="work-no">05</span><div><h3 class="work-title">Audit the Dashboard</h3><p class="work-desc">Audited 432 retail records, testing 8 management claims against the data. Seven claims were wrong.</p><div class="tags"><span class="tag">Excel</span><span class="tag">SQL</span><span class="tag">Audit</span></div><button class="btn-case" onclick="openModal('modal-05')">View case study →</button></div></div>
           </article>
 
           <article class="work-card">
             <img class="work-image" src="asset/p6_volatility.jpg" alt="Naira exchange rate volatility" loading="lazy" />
-            <div class="work-body"><span class="work-no">06</span><div><h3 class="work-title">Asymmetric GARCH Estimators</h3><p class="work-desc">Measured Nigerian Naira volatility against USD, GBP, EUR and CNY; TGARCH was the best-fitting model across all pairs.</p><div class="tags"><span class="tag">R</span><span class="tag">Time series</span><span class="tag">Risk</span></div></div></div>
+            <div class="work-body"><span class="work-no">06</span><div><h3 class="work-title">Asymmetric GARCH Estimators</h3><p class="work-desc">Measured Nigerian Naira volatility against USD, GBP, EUR and CNY; TGARCH was the best-fitting model across all pairs.</p><div class="tags"><span class="tag">R</span><span class="tag">Time series</span><span class="tag">Risk</span></div><button class="btn-case" onclick="openModal('modal-06')">View case study →</button></div></div>
           </article>
 
           <article class="work-card">
             <img class="work-image" src="asset/project2_volatility.png" alt="GARCH volatility plot" loading="lazy" />
-            <div class="work-body"><span class="work-no">02</span><div><h3 class="work-title">Exchange Rate Volatility</h3><p class="work-desc">Modeled time-varying exchange-rate volatility using GARCH-family methods to capture clustering and dynamic risk.</p><div class="tags"><span class="tag">Python</span><span class="tag">R</span><span class="tag">GARCH</span></div></div></div>
+            <div class="work-body"><span class="work-no">02</span><div><h3 class="work-title">Exchange Rate Volatility</h3><p class="work-desc">Modeled time-varying exchange-rate volatility using GARCH-family methods to capture clustering and dynamic risk.</p><div class="tags"><span class="tag">Python</span><span class="tag">R</span><span class="tag">GARCH</span></div><button class="btn-case" onclick="openModal('modal-02')">View case study →</button></div></div>
           </article>
 
           <article class="work-card">
             <img class="work-image" src="asset/project4_risk.png" alt="Loan default risk analysis" loading="lazy" />
-            <div class="work-body"><span class="work-no">04</span><div><h3 class="work-title">Loan Default Risk</h3><p class="work-desc">Applied logistic regression to borrower and loan characteristics for credit-risk probability modeling.</p><div class="tags"><span class="tag">Python</span><span class="tag">Risk</span><span class="tag">Regression</span></div></div></div>
+            <div class="work-body"><span class="work-no">04</span><div><h3 class="work-title">Loan Default Risk</h3><p class="work-desc">Applied logistic regression to borrower and loan characteristics for credit-risk probability modeling.</p><div class="tags"><span class="tag">Python</span><span class="tag">Risk</span><span class="tag">Regression</span></div><button class="btn-case" onclick="openModal('modal-04')">View case study →</button></div></div>
           </article>
 
           <article class="work-card">
             <img class="work-image" src="asset/project3_inflation.png" alt="Inflation forecasting" loading="lazy" />
-            <div class="work-body"><span class="work-no">03</span><div><h3 class="work-title">Inflation Trend Forecasting</h3><p class="work-desc">Identified seasonal patterns in historical inflation data and produced short-term ARIMA projections.</p><div class="tags"><span class="tag">R</span><span class="tag">ARIMA</span><span class="tag">Forecasting</span></div></div></div>
+            <div class="work-body"><span class="work-no">03</span><div><h3 class="work-title">Inflation Trend Forecasting</h3><p class="work-desc">Identified seasonal patterns in historical inflation data and produced short-term ARIMA projections.</p><div class="tags"><span class="tag">R</span><span class="tag">ARIMA</span><span class="tag">Forecasting</span></div><button class="btn-case" onclick="openModal('modal-03')">View case study →</button></div></div>
           </article>
 
           <article class="work-card">
             <img class="work-image" src="asset/p7_climate.jpg" alt="Climate extremes analysis" loading="lazy" />
-            <div class="work-body"><span class="work-no">07</span><div><h3 class="work-title">Climate Extremes Across Nigeria</h3><p class="work-desc">Applied EOF/PCA to nine ETCCDI climate indices to map spatial patterns across Nigeria.</p><div class="tags"><span class="tag">R</span><span class="tag">EOF/PCA</span><span class="tag">Climate</span></div></div></div>
+            <div class="work-body"><span class="work-no">07</span><div><h3 class="work-title">Climate Extremes Across Nigeria</h3><p class="work-desc">Applied EOF/PCA to nine ETCCDI climate indices to map spatial patterns across Nigeria.</p><div class="tags"><span class="tag">R</span><span class="tag">EOF/PCA</span><span class="tag">Climate</span></div><button class="btn-case" onclick="openModal('modal-07')">View case study →</button></div></div>
           </article>
 
           <article class="work-card">
             <img class="work-image" src="asset/p8_genetics.png" alt="Genetic and agronomic analysis" loading="lazy" />
-            <div class="work-body"><span class="work-no">08</span><div><h3 class="work-title">Okra & Maize Variety Analysis</h3><p class="work-desc">Compared agronomic and genetic data across variety trials and fertilizer treatments with path analysis.</p><div class="tags"><span class="tag">R</span><span class="tag">Genetics</span><span class="tag">Agriculture</span></div></div></div>
+            <div class="work-body"><span class="work-no">08</span><div><h3 class="work-title">Okra & Maize Variety Analysis</h3><p class="work-desc">Compared agronomic and genetic data across variety trials and fertilizer treatments with path analysis.</p><div class="tags"><span class="tag">R</span><span class="tag">Genetics</span><span class="tag">Agriculture</span></div><button class="btn-case" onclick="openModal('modal-08')">View case study →</button></div></div>
           </article>
 
           <article class="work-card">
             <img class="work-image" src="asset/project1_dashboard.png" alt="Billing data dashboard" loading="lazy" />
-            <div class="work-body"><span class="work-no">01</span><div><h3 class="work-title">Billing Data Management</h3><p class="work-desc">Cleaned and organized customer billing records to uncover usage patterns and improve reporting accuracy.</p><div class="tags"><span class="tag">Excel</span><span class="tag">Data cleaning</span></div></div></div>
+            <div class="work-body"><span class="work-no">01</span><div><h3 class="work-title">Billing Data Management</h3><p class="work-desc">Cleaned and organized customer billing records to uncover usage patterns and improve reporting accuracy.</p><div class="tags"><span class="tag">Excel</span><span class="tag">Data cleaning</span></div><button class="btn-case" onclick="openModal('modal-01')">View case study →</button></div></div>
           </article>
 
           <article class="work-card">
             <img class="work-image" src="asset/p9_sugar.png" alt="Sugar dissolution factorial experiment" loading="lazy" />
-            <div class="work-body"><span class="work-no">09</span><div><h3 class="work-title">Sugar Dissolution Factorial Study</h3><p class="work-desc">A 3² factorial experiment testing water temperature and stirring speed using full-factorial ANOVA.</p><div class="tags"><span class="tag">R</span><span class="tag">ANOVA</span><span class="tag">Experiment</span></div></div></div>
+            <div class="work-body"><span class="work-no">09</span><div><h3 class="work-title">Sugar Dissolution Factorial Study</h3><p class="work-desc">A 3² factorial experiment testing water temperature and stirring speed using full-factorial ANOVA.</p><div class="tags"><span class="tag">R</span><span class="tag">ANOVA</span><span class="tag">Experiment</span></div><button class="btn-case" onclick="openModal('modal-09')">View case study →</button></div></div>
           </article>
 
           <article class="work-card">
             <div class="work-placeholder" aria-hidden="true">10</div>
-            <div class="work-body"><span class="work-no">10</span><div><h3 class="work-title">Artisanal Bread Optimization</h3><p class="work-desc">Used a 3² factorial design to optimize bread production parameters. The report was generated with Python and ReportLab.</p><div class="tags"><span class="tag">Python</span><span class="tag">ReportLab</span><span class="tag">Factorial</span></div></div></div>
+            <div class="work-body"><span class="work-no">10</span><div><h3 class="work-title">Artisanal Bread Optimization</h3><p class="work-desc">Used a 3² factorial design to optimize bread production parameters. The report was generated with Python and ReportLab.</p><div class="tags"><span class="tag">Python</span><span class="tag">ReportLab</span><span class="tag">Factorial</span></div><button class="btn-case" onclick="openModal('modal-10')">View case study →</button></div></div>
           </article>
 
           <article class="work-card">
             <div class="work-placeholder" aria-hidden="true">11</div>
-            <div class="work-body"><span class="work-no">11</span><div><h3 class="work-title">Markov Chains & Queueing Theory</h3><p class="work-desc">Computational coursework in stochastic processes, including simulations and theoretical derivations.</p><div class="tags"><span class="tag">R</span><span class="tag">Simulation</span><span class="tag">Stochastic</span></div></div></div>
+            <div class="work-body"><span class="work-no">11</span><div><h3 class="work-title">Markov Chains & Queueing Theory</h3><p class="work-desc">Computational coursework in stochastic processes, including simulations and theoretical derivations.</p><div class="tags"><span class="tag">R</span><span class="tag">Simulation</span><span class="tag">Stochastic</span></div><button class="btn-case" onclick="openModal('modal-11')">View case study →</button></div></div>
           </article>
         </div>
       </section>
@@ -642,18 +787,655 @@
       <section class="section contact-section" id="contact">
         <div>
           <span class="label">05 / Start a conversation</span>
-          <h2>Have data?<br>Let’s find the signal.</h2>
+          <h2>Have data?<br>Let's find the signal.</h2>
         </div>
         <nav class="contact-links" aria-label="Contact links">
           <a href="mailto:samuelokikijesu3@gmail.com">Email</a>
           <a href="https://www.linkedin.com/in/owoseni-samuel-0185b8266" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/SAMUELSONAK" target="_blank" rel="noopener">GitHub</a>
           <a href="https://wa.me/2348159617030" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="Resume.pdf" download>Download CV</a>
+          <a href="Owoseni%20Samuel.pdf" download>Download CV</a>
         </nav>
         <footer><span>Owoseni Samuel · 2026</span><span>Ibadan · Akure · Lagos · Remote</span></footer>
       </section>
     </main>
   </div>
+
+  <!-- ── Modals ── -->
+
+  <!-- modal-01: Billing Data Management -->
+  <div class="modal-overlay" id="modal-01" role="dialog" aria-modal="true" aria-labelledby="modal-01-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div><div class="modal-no">Project 01</div><h2 id="modal-01-title">Billing Data Management</h2></div>
+        <button class="modal-close" onclick="closeModal('modal-01')" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <p class="modal-section-label">Tools</p>
+          <div class="modal-tools">
+            <span class="modal-tool-tag">Excel</span>
+            <span class="modal-tool-tag">Data Cleaning</span>
+            <span class="modal-tool-tag">Data Validation</span>
+          </div>
+        </div>
+        <div>
+          <p class="modal-section-label">Problem</p>
+          <p class="modal-text">Managing and organizing billing records to ensure accuracy, consistency, and ease of reporting.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Data</p>
+          <p class="modal-text">Billing records in Excel — transaction dates, customer info, charges, payment entries.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Methodology</p>
+          <p class="modal-text">Cleaned and deduplicated data, structured for sorting/filtering, applied validation checks, prepared for reporting.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Key Outcomes</p>
+          <ul class="modal-findings">
+            <li>Improved data organization and readability.</li>
+            <li>Reduced errors in billing records.</li>
+            <li>Created structured dataset suitable for reporting.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal-02: Exchange Rate Volatility (GARCH) -->
+  <div class="modal-overlay" id="modal-02" role="dialog" aria-modal="true" aria-labelledby="modal-02-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div><div class="modal-no">Project 02</div><h2 id="modal-02-title">Exchange Rate Volatility (GARCH)</h2></div>
+        <button class="modal-close" onclick="closeModal('modal-02')" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <p class="modal-section-label">Tools</p>
+          <div class="modal-tools">
+            <span class="modal-tool-tag">R</span>
+            <span class="modal-tool-tag">EViews</span>
+            <span class="modal-tool-tag">Time Series Analysis</span>
+          </div>
+        </div>
+        <div>
+          <p class="modal-section-label">Problem</p>
+          <p class="modal-text">Traditional models assume constant variance — unrealistic for exchange rates. The goal was to model time-varying volatility in Nigeria's exchange rate.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Data</p>
+          <p class="modal-text">CBN time-series exchange rate data.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Methodology</p>
+          <p class="modal-text">Computed log returns, ADF stationarity test, estimated ARCH and GARCH models, residual diagnostics.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Visualizations</p>
+          <div class="modal-images">
+            <div>
+              <img src="asset/p2_returns.png" alt="Return series" loading="lazy" />
+              <p class="modal-img-cap">Return series</p>
+            </div>
+            <div>
+              <img src="asset/p2_volatility_plot.png" alt="Conditional variance / volatility clustering" loading="lazy" />
+              <p class="modal-img-cap">Conditional variance / volatility clustering</p>
+            </div>
+            <div>
+              <img src="asset/p2_diagnostics.png" alt="GARCH diagnostics — ACF / residuals" loading="lazy" />
+              <p class="modal-img-cap">GARCH diagnostics — ACF / residuals</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="modal-section-label">Key Findings</p>
+          <ul class="modal-findings">
+            <li>Returns exhibit volatility clustering.</li>
+            <li>Significant ARCH effects confirmed.</li>
+            <li>GARCH effectively captures time-varying volatility.</li>
+            <li>Long-memory variance persistence detected.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal-03: Inflation Trend Forecasting -->
+  <div class="modal-overlay" id="modal-03" role="dialog" aria-modal="true" aria-labelledby="modal-03-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div><div class="modal-no">Project 03</div><h2 id="modal-03-title">Inflation Trend Forecasting</h2></div>
+        <button class="modal-close" onclick="closeModal('modal-03')" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <p class="modal-section-label">Tools</p>
+          <div class="modal-tools">
+            <span class="modal-tool-tag">R</span>
+            <span class="modal-tool-tag">Excel</span>
+            <span class="modal-tool-tag">EViews</span>
+            <span class="modal-tool-tag">ARIMA</span>
+          </div>
+        </div>
+        <div>
+          <p class="modal-section-label">Problem</p>
+          <p class="modal-text">Analyze historical inflation trends and develop a forecasting model.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Data</p>
+          <p class="modal-text">NBS and World Bank inflation time-series data.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Methodology</p>
+          <p class="modal-text">Time-series visualization, trend/seasonality analysis, stationarity testing, ARIMA forecasting.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Visualizations</p>
+          <div class="modal-images">
+            <div>
+              <img src="asset/p3_trend.png" alt="Inflation trend" loading="lazy" />
+              <p class="modal-img-cap">Inflation trend</p>
+            </div>
+            <div>
+              <img src="asset/p3_decomposition_plot.png" alt="Decomposition" loading="lazy" />
+              <p class="modal-img-cap">Decomposition</p>
+            </div>
+            <div>
+              <img src="asset/p3_forecast_zoom.png" alt="ARIMA forecast" loading="lazy" />
+              <p class="modal-img-cap">ARIMA forecast</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="modal-section-label">Key Findings</p>
+          <ul class="modal-findings">
+            <li>Clear trend movements identified.</li>
+            <li>Seasonal effects present.</li>
+            <li>ARIMA provides reasonable short-term forecasts.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal-04: Loan Default Risk Analysis -->
+  <div class="modal-overlay" id="modal-04" role="dialog" aria-modal="true" aria-labelledby="modal-04-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div><div class="modal-no">Project 04</div><h2 id="modal-04-title">Loan Default Risk Analysis</h2></div>
+        <button class="modal-close" onclick="closeModal('modal-04')" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <p class="modal-section-label">Tools</p>
+          <div class="modal-tools">
+            <span class="modal-tool-tag">Excel</span>
+            <span class="modal-tool-tag">R</span>
+            <span class="modal-tool-tag">Python</span>
+          </div>
+        </div>
+        <div>
+          <p class="modal-section-label">Problem</p>
+          <p class="modal-text">Identify key predictors of loan default and estimate default probabilities.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Data</p>
+          <p class="modal-text">Loan-level records with borrower info, loan characteristics, repayment outcomes.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Methodology</p>
+          <p class="modal-text">EDA, logistic regression, default probability estimation, classification metrics.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Visualizations</p>
+          <div class="modal-images">
+            <div>
+              <img src="asset/p4_distribution.png" alt="Default distribution" loading="lazy" />
+              <p class="modal-img-cap">Default distribution</p>
+            </div>
+            <div>
+              <img src="asset/p4_pd_curve.png" alt="PD curve" loading="lazy" />
+              <p class="modal-img-cap">PD curve</p>
+            </div>
+            <div>
+              <img src="asset/p4_roc.png" alt="ROC curve" loading="lazy" />
+              <p class="modal-img-cap">ROC curve</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="modal-section-label">Key Findings</p>
+          <ul class="modal-findings">
+            <li>Certain borrower characteristics significantly influence default risk.</li>
+            <li>Logistic regression effectively estimates default probabilities.</li>
+            <li>Interpretable results suitable for credit decisions.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal-05: Audit the Dashboard -->
+  <div class="modal-overlay" id="modal-05" role="dialog" aria-modal="true" aria-labelledby="modal-05-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div><div class="modal-no">Project 05</div><h2 id="modal-05-title">Audit the Dashboard</h2></div>
+        <button class="modal-close" onclick="closeModal('modal-05')" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <p class="modal-section-label">Tools</p>
+          <div class="modal-tools">
+            <span class="modal-tool-tag">Excel</span>
+            <span class="modal-tool-tag">Power BI</span>
+            <span class="modal-tool-tag">SQL</span>
+          </div>
+        </div>
+        <div>
+          <p class="modal-section-label">Problem</p>
+          <p class="modal-text">Audit a 432-row retail transaction dataset, test 8 management claims, and rebuild the dashboard.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Data</p>
+          <p class="modal-text">432-row retail transaction dataset.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Methodology</p>
+          <p class="modal-text">Deduplication (removed 12 duplicates → 420 valid rows), tested all 8 claims against clean data, identified 31 blank cost fields read as zero, rebuilt dashboard in Power BI.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Key Findings</p>
+          <ul class="modal-findings">
+            <li>420 valid rows after removing 12 duplicates.</li>
+            <li>7 of 8 management claims were wrong, 1 misleading.</li>
+            <li>Original dashboard overstated profit by ₦2,026,845 due to 31 blank cost fields treated as zero.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="modal-section-label">Dashboard</p>
+          <div class="modal-images">
+            <div>
+              <img src="asset/p5_dashboard.png" alt="Rebuilt Power BI dashboard" loading="lazy" />
+              <p class="modal-img-cap">Rebuilt Power BI dashboard</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal-06: Asymmetric GARCH Estimators (Thesis) -->
+  <div class="modal-overlay" id="modal-06" role="dialog" aria-modal="true" aria-labelledby="modal-06-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div><div class="modal-no">Project 06</div><h2 id="modal-06-title">Asymmetric GARCH Estimators</h2></div>
+        <button class="modal-close" onclick="closeModal('modal-06')" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <p class="modal-section-label">Tools</p>
+          <div class="modal-tools">
+            <span class="modal-tool-tag">R</span>
+            <span class="modal-tool-tag">rugarch</span>
+            <span class="modal-tool-tag">tseries</span>
+            <span class="modal-tool-tag">FinTS</span>
+            <span class="modal-tool-tag">moments</span>
+            <span class="modal-tool-tag">Quarto</span>
+          </div>
+        </div>
+        <div>
+          <p class="modal-section-label">Problem</p>
+          <p class="modal-text">Standard symmetric GARCH treats positive and negative shocks equally — unrealistic for exchange rates. Evaluate asymmetric GARCH specifications for the Nigerian Naira.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Data</p>
+          <p class="modal-text">Daily CBN exchange rate data for NGN vs USD, GBP, EUR, CNY.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Methodology</p>
+          <p class="modal-text">Log returns, descriptive stats, ADF test, ARCH-LM test, estimated GARCH(1,1) benchmark, TGARCH/EGARCH/APARCH under Normal and Student-t distributions, model selection via AIC/BIC/log-likelihood, Nyblom stability test, sign-bias tests.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Key Findings</p>
+          <ul class="modal-findings">
+            <li>TGARCH (Student-t) was best-fitting across all four currency pairs.</li>
+            <li>Leverage effects confirmed.</li>
+            <li>Asymmetric models outperform symmetric GARCH(1,1).</li>
+            <li>Detected and corrected a data error inflating USD/CNY kurtosis.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="modal-section-label">Volatility Chart</p>
+          <div class="modal-images">
+            <div>
+              <img src="asset/p6_volatility.jpg" alt="Conditional volatility — all four currency pairs" loading="lazy" />
+              <p class="modal-img-cap">Conditional volatility — all four currency pairs</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal-07: Climate Extremes Across Nigeria -->
+  <div class="modal-overlay" id="modal-07" role="dialog" aria-modal="true" aria-labelledby="modal-07-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div><div class="modal-no">Project 07</div><h2 id="modal-07-title">Climate Extremes Across Nigeria</h2></div>
+        <button class="modal-close" onclick="closeModal('modal-07')" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <p class="modal-section-label">Tools</p>
+          <div class="modal-tools">
+            <span class="modal-tool-tag">R</span>
+            <span class="modal-tool-tag">EOF/PCA</span>
+            <span class="modal-tool-tag">ggplot2</span>
+          </div>
+        </div>
+        <div>
+          <p class="modal-section-label">Problem</p>
+          <p class="modal-text">Map spatial patterns of climate extremes across Nigeria's heterogeneous climate zones.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Data</p>
+          <p class="modal-text">Nine ETCCDI climate extreme indices (TXx, TX90p, PRCPTOT, Rx5day and 5 others) across Nigerian stations/grid points.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Methodology</p>
+          <p class="modal-text">Standardized indices, applied EOF/PCA, extracted leading EOFs, mapped loading patterns, plotted PC score time series, scree plot.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Key Findings</p>
+          <ul class="modal-findings">
+            <li>Leading EOFs reveal north-south and coastal-inland climate contrasts.</li>
+            <li>Temperature extremes and precipitation have distinct spatial loadings.</li>
+            <li>PCA reduces 9 indices to interpretable regional patterns.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="modal-section-label">Spatial Patterns</p>
+          <div class="modal-images">
+            <div>
+              <img src="asset/p7_climate.jpg" alt="Spatial EOF loading patterns" loading="lazy" />
+              <p class="modal-img-cap">Spatial EOF loading patterns</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal-08: Okra & Maize Variety Analysis -->
+  <div class="modal-overlay" id="modal-08" role="dialog" aria-modal="true" aria-labelledby="modal-08-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div><div class="modal-no">Project 08</div><h2 id="modal-08-title">Okra &amp; Maize Variety Analysis</h2></div>
+        <button class="modal-close" onclick="closeModal('modal-08')" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <p class="modal-section-label">Tools</p>
+          <div class="modal-tools">
+            <span class="modal-tool-tag">R</span>
+            <span class="modal-tool-tag">agricolae</span>
+            <span class="modal-tool-tag">R Markdown</span>
+          </div>
+        </div>
+        <div>
+          <p class="modal-section-label">Problem</p>
+          <p class="modal-text">Identify best-performing crop varieties and fertilizer treatments across variety trials.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Data</p>
+          <p class="modal-text">Multi-environment variety trial data for okra and maize under different fertilizer treatments.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Methodology</p>
+          <p class="modal-text">ANOVA (agricolae), Duncan's Multiple Range Test, genotypic/phenotypic correlation, path coefficient analysis, GCV%, PCV%, heritability, genetic advance.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Key Findings</p>
+          <ul class="modal-findings">
+            <li>Best-performing varieties identified per crop.</li>
+            <li>High heritability for key maize yield traits.</li>
+            <li>Path analysis identified primary direct contributors to yield.</li>
+            <li>GCV%, PCV% and genetic advance computed for all maize traits.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="modal-section-label">Parameter Estimates</p>
+          <div class="modal-images">
+            <div>
+              <img src="asset/p8_genetics.png" alt="Genetic and phenotypic parameter estimates" loading="lazy" />
+              <p class="modal-img-cap">Genetic and phenotypic parameter estimates</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal-09: Sugar Dissolution Factorial Study -->
+  <div class="modal-overlay" id="modal-09" role="dialog" aria-modal="true" aria-labelledby="modal-09-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div><div class="modal-no">Project 09</div><h2 id="modal-09-title">Sugar Dissolution Factorial Study</h2></div>
+        <button class="modal-close" onclick="closeModal('modal-09')" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <p class="modal-section-label">Tools</p>
+          <div class="modal-tools">
+            <span class="modal-tool-tag">R</span>
+            <span class="modal-tool-tag">Excel</span>
+            <span class="modal-tool-tag">Factorial Design</span>
+            <span class="modal-tool-tag">ANOVA</span>
+          </div>
+        </div>
+        <div>
+          <p class="modal-section-label">Problem</p>
+          <p class="modal-text">Test how water temperature and stirring speed interact to affect sugar dissolution time.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Design</p>
+          <p class="modal-text">3² full factorial — Factor A: Water Temperature (Low/Med/High), Factor B: Stirring Speed (Low/Med/High).</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Methodology</p>
+          <p class="modal-text">Balanced 3² factorial layout, two-way ANOVA, normality and homogeneity checks, interaction plots.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Key Findings</p>
+          <ul class="modal-findings">
+            <li>Factorial design allows simultaneous estimation of individual and combined effects.</li>
+            <li>Results pending finalization.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="modal-section-label">Interaction Plot</p>
+          <div class="modal-images">
+            <div>
+              <img src="asset/p9_sugar.png" alt="Interaction plot — temperature × stirring speed" loading="lazy" />
+              <p class="modal-img-cap">Interaction plot — temperature × stirring speed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal-10: Artisanal Bread Optimization -->
+  <div class="modal-overlay" id="modal-10" role="dialog" aria-modal="true" aria-labelledby="modal-10-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div><div class="modal-no">Project 10</div><h2 id="modal-10-title">Artisanal Bread Optimization</h2></div>
+        <button class="modal-close" onclick="closeModal('modal-10')" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <p class="modal-section-label">Tools</p>
+          <div class="modal-tools">
+            <span class="modal-tool-tag">Python</span>
+            <span class="modal-tool-tag">ReportLab</span>
+            <span class="modal-tool-tag">Factorial Design</span>
+            <span class="modal-tool-tag">ANOVA</span>
+          </div>
+        </div>
+        <div>
+          <p class="modal-section-label">Problem</p>
+          <p class="modal-text">Optimize artisanal bread production parameters using a structured factorial design.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Design</p>
+          <p class="modal-text">3² full factorial on two key production factors at three levels each.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Methodology</p>
+          <p class="modal-text">Defined factors and levels, collected quality measurements, two-way ANOVA, automated PDF report generated with Python and ReportLab.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Key Findings</p>
+          <ul class="modal-findings">
+            <li>Systematic factorial approach identifies optimal production parameters.</li>
+            <li>Results pending finalization.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal-11: Markov Chains & Queueing Theory -->
+  <div class="modal-overlay" id="modal-11" role="dialog" aria-modal="true" aria-labelledby="modal-11-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div><div class="modal-no">Project 11</div><h2 id="modal-11-title">Markov Chains &amp; Queueing Theory</h2></div>
+        <button class="modal-close" onclick="closeModal('modal-11')" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <p class="modal-section-label">Tools</p>
+          <div class="modal-tools">
+            <span class="modal-tool-tag">R</span>
+            <span class="modal-tool-tag">Python</span>
+            <span class="modal-tool-tag">Simulation</span>
+          </div>
+        </div>
+        <div>
+          <p class="modal-section-label">Topics</p>
+          <p class="modal-text">Markov chains (transition matrices, steady-state distributions, absorbing states), Poisson processes, M/M/1 and M/M/c queueing models, traffic intensity, mean waiting time, system utilization.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Computational Work</p>
+          <p class="modal-text">Simulated Markov chain trajectories, Poisson arrival processes, computed queue performance metrics, compared simulated vs theoretical values.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Key Findings</p>
+          <ul class="modal-findings">
+            <li>Simulation-based verification of theoretical results confirmed.</li>
+            <li>Applications demonstrated in network traffic, service systems, and financial modeling.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal-12: Nigeria Digital Payments Q1 2026 -->
+  <div class="modal-overlay" id="modal-12" role="dialog" aria-modal="true" aria-labelledby="modal-12-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div><div class="modal-no">Project 12</div><h2 id="modal-12-title">Nigeria Digital Payments Q1 2026</h2></div>
+        <button class="modal-close" onclick="closeModal('modal-12')" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <p class="modal-section-label">Tools</p>
+          <div class="modal-tools">
+            <span class="modal-tool-tag">Power BI</span>
+            <span class="modal-tool-tag">DAX</span>
+            <span class="modal-tool-tag">TREATAS</span>
+            <span class="modal-tool-tag">ISBLANK</span>
+            <span class="modal-tool-tag">Data Modeling</span>
+          </div>
+        </div>
+        <div>
+          <p class="modal-section-label">Problem</p>
+          <p class="modal-text">Visualize ₦1.05 Quadrillion in Nigerian digital payment transactions across channels, with YoY growth analysis.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Data</p>
+          <p class="modal-text">NIBSS Payment System Records Q1 2026.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Technical Execution</p>
+          <p class="modal-text">Relational data model joining transaction fact tables with monthly time series via custom period bridging table. Dynamic DAX measures using TREATAS and ISBLANK for cross-page slicer sync. 4-page dark mode application.</p>
+        </div>
+        <div>
+          <p class="modal-section-label">Key Findings</p>
+          <ul class="modal-findings">
+            <li>Total transaction value ₦1.05 Quadrillion.</li>
+            <li>Web Pay dominates at ₦529.82T (50%+).</li>
+            <li>NIP ₦320.76T, Mobile Pay ₦112.12T.</li>
+            <li>POS volume down 19.90% YoY.</li>
+            <li>ATM lowest at ₦26.30T.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="modal-section-label">Dashboard Pages</p>
+          <div class="modal-images">
+            <div>
+              <img src="asset/p12_payments_overview.png" alt="Overview page" loading="lazy" />
+              <p class="modal-img-cap">Overview page</p>
+            </div>
+            <div>
+              <img src="asset/p12_payments_channels.png" alt="Channel breakdown" loading="lazy" />
+              <p class="modal-img-cap">Channel breakdown</p>
+            </div>
+            <div>
+              <img src="asset/p12_payments_trend.png" alt="Trend analysis" loading="lazy" />
+              <p class="modal-img-cap">Trend analysis</p>
+            </div>
+            <div>
+              <img src="asset/p12_payments_insights.png" alt="Insights page" loading="lazy" />
+              <p class="modal-img-cap">Insights page</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(id) {
+      const overlay = document.getElementById(id);
+      if (!overlay) return;
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      // move focus to close button
+      const btn = overlay.querySelector('.modal-close');
+      if (btn) btn.focus();
+    }
+    function closeModal(id) {
+      const overlay = document.getElementById(id);
+      if (!overlay) return;
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    // close on backdrop click
+    document.addEventListener('click', function(e) {
+      if (e.target.classList.contains('modal-overlay')) {
+        closeModal(e.target.id);
+      }
+    });
+    // close on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay.open').forEach(function(el) {
+          closeModal(el.id);
+        });
+      }
+    });
+  </script>
 </body>
 </html>
